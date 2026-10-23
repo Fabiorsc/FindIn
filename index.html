@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FindIn: encontre palavras e expressões dentro de arquivos locais, incluindo PDF, Word, Excel e arquivos de texto.">
+  <title>FindIn | Devbrax</title>
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #151f31;
+      --surface-light: #1b2940;
+      --text: #eaf0fa;
+      --muted: #a5b4ca;
+      --accent: #57a6ff;
+      --border: #2a3a52;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.95);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .hero {
+      padding: 100px 0 90px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      line-height: 1.15;
+      margin: 18px 0 25px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 780px;
+      margin: 0 auto 35px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .primary {
+      background: var(--accent);
+      color: #07111f;
+    }
+
+    .primary:hover { background: #8ac2ff; }
+
+    .secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    section { padding: 65px 0; }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 0 0 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin: 0 0 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .highlight {
+      background: var(--surface-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tech {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .tech span {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+    }
+
+    .download {
+      text-align: center;
+      padding: 75px 0;
+    }
+
+    .download p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 70px 0; }
+    }
+
+    @media (max-width: 550px) {
+      .grid { grid-template-columns: 1fr; }
+      nav { flex-direction: column; }
+      .nav-links { justify-content: center; }
+      .hero { padding: 55px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Devbrax <span>/ FindIn</span></div>
+
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#tecnologias">Tecnologias</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/Fabiorsc/FindIn"
+             target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="sobre">
+      <div class="container">
+        <div class="eyebrow">Aplicativo desktop para Windows</div>
+
+        <h1>FindIn</h1>
+
+        <p>
+          Encontre palavras, expressões e trechos de texto
+          dentro de arquivos armazenados no seu computador.
+          Pesquise em documentos PDF, Word, planilhas Excel
+          e arquivos de texto, incluindo pastas e subpastas,
+          sem precisar abrir cada arquivo individualmente.
+        </p>
+
+        <div class="actions">
+          <a class="button primary"
+             href="https://github.com/Fabiorsc/FindIn/releases">
+            Baixar FindIn para Windows
+          </a>
+
+          <a class="button secondary"
+             href="https://github.com/Fabiorsc/FindIn">
+            Ver código no GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="funcionalidades">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Funcionalidades</h2>
+          <p>
+            Uma ferramenta para localizar informações
+            em diferentes tipos de arquivos.
+          </p>
+        </div>
+
+        <div class="grid">
+
+          <div class="card">
+            <h3>Busca profunda de conteúdo</h3>
+            <p>
+              Localize palavras e expressões no conteúdo
+              dos arquivos, não apenas em seus nomes.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Busca em pastas e subpastas</h3>
+            <p>
+              Pesquise recursivamente em diretórios,
+              abrangendo os arquivos encontrados
+              em toda a estrutura selecionada.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Diferentes formatos</h3>
+            <p>
+              Realize buscas em arquivos de texto,
+              documentos PDF e Word e planilhas Excel.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Processamento assíncrono</h3>
+            <p>
+              Utilize processamento em segundo plano
+              para manter a interface responsiva
+              durante buscas mais intensas.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Resultados organizados</h3>
+            <p>
+              Visualize os resultados encontrados
+              e os caminhos dos arquivos correspondentes.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Interface desktop</h3>
+            <p>
+              Interface gráfica desenvolvida em Tkinter,
+              com foco na utilização prática no Windows.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="highlight" id="tecnologias">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Tecnologias</h2>
+          <p>
+            Desenvolvido em Python com bibliotecas
+            especializadas em leitura de documentos
+            e processamento de arquivos.
+          </p>
+        </div>
+
+        <div class="tech">
+          <span>Python</span>
+          <span>Tkinter</span>
+          <span>Threading</span>
+          <span>PyPDF2 / pdfplumber</span>
+          <span>python-docx</span>
+          <span>openpyxl</span>
+          <span>PyInstaller</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="container">
+
+        <h2>Download para Windows</h2>
+
+        <p>
+          Utilize o FindIn sem precisar instalar Python
+          ou configurar bibliotecas.
+          Acesse a seção de Releases para baixar
+          a versão executável disponível.
+        </p>
+
+        <a class="button primary"
+           href="https://github.com/Fabiorsc/FindIn/releases">
+          Download do FindIn
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        Desenvolvido por <strong>Devbrax</strong> · Licença MIT
+      </div>
+
+      <div>
+        <a href="mailto:devbrax.software@gmail.com">Contato</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/Fabiorsc/FindIn">
+          Repositório
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
