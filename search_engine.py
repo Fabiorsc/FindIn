@@ -116,6 +116,8 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
             # Verifica se o utilizador pediu para cancelar
             if cancel_event and cancel_event.is_set():
                 foi_cancelado = True
+                # Cancela as buscas que ainda aguardam na fila. As que já começaram continuam até terminar.
+                # Ao sair do with, o programa aguarda essas buscas em andamento, mas seus resultados não são recolhidos.
                 executor.shutdown(wait=False, cancel_futures=True)
                 break
 
