@@ -176,10 +176,12 @@ class SearchForm(ttk.Frame):
 
         porcentagem = (processados / total) * 100 if total > 0 else 0
         self.progress_bar["value"] = porcentagem
-        
-             self.lbl_status.config(
+
+        self.lbl_status.config(
             text=f"Analisando: {processados}/{total} ({porcentagem:.1f}%)"
-        ) def _executar_busca(self, local, termo):
+        )
+
+    def _executar_busca(self, local, termo):
         def callback(proc, tot):
             self.parent.after(0, self._atualizar_progresso_gui, proc, tot)
 
