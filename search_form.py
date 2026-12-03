@@ -170,29 +170,18 @@ class SearchForm(ttk.Frame):
 
         threading.Thread(target=self._executar_busca, args=(local, termo), daemon=True).start()
 
-    def _atualizar_progresso_gui(self, processados, total, eta):
+    def _atualizar_progresso_gui(self, processados, total):
         if self.cancel_event.is_set():
             return
 
         porcentagem = (processados / total) * 100 if total > 0 else 0
         self.progress_bar["value"] = porcentagem
         
-        if total == 1:
-            tempo_str = "analisando arquivo..."
-        elif eta > 60:
-            minutos = int(eta // 60)
-            segundos = int(eta % 60)
-            tempo_str = f"~{minutos}m {segundos}s restantes"
-        else:
-            tempo_str = f"~{int(eta)}s restantes"
-
-        self.lbl_status.config(
-            text=f"Analisando: {processados}/{total} ({porcentagem:.1f}%) — {tempo_str}"
-        )
-
-    def _executar_busca(self, local, termo):
-        def callback(proc, tot, eta):
-            self.parent.after(0, self._atualizar_progresso_gui, proc, tot, eta)
+             self.lbl_status.config(
+            text=f"Analisando: {processados}/{total} ({porcentagem:.1f}%)"
+        ) def _executar_busca(self, local, termo):
+        def callback(proc, tot):
+            self.parent.after(0, self._atualizar_progresso_gui, proc, tot)
 
         resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
             local, termo, callback_progresso=callback, cancel_event=self.cancel_event
