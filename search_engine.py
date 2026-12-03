@@ -1,6 +1,5 @@
 import os
 import re
-import time
 import warnings
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -105,7 +104,6 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
     total_arquivos = len(arquivos)
     todos_resultados = []
     processados = 0
-    inicio_tempo = time.time()
     foi_cancelado = False
 
     if total_arquivos == 0:
@@ -130,11 +128,6 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
             processados += 1
             
             if callback_progresso:
-                tempo_decorrido = time.time() - inicio_tempo
-                vel = processados / tempo_decorrido if tempo_decorrido > 0 else 0
-                restantes = total_arquivos - processados
-                eta_segundos = restantes / vel if vel > 0 else 0
-                
-                callback_progresso(processados, total_arquivos, eta_segundos)
+                callback_progresso(processados, total_arquivos)
 
     return todos_resultados, foi_cancelado
