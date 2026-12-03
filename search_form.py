@@ -73,6 +73,9 @@ class SearchForm(ttk.Frame):
         self.lbl_cancelar.bind("<Button-1>", self._solicitar_cancelamento)
         self.lbl_cancelar.pack_forget()
 
+        self.lbl_search_core = ttk.Label(frame_status_linha, text=f"search core: {search_engine.NUM_THREADS}", foreground="#777777")
+        self.lbl_search_core.pack(side="right", anchor="e", padx=(8, 2))
+
         # --- Painel Inferior: Tabela de Resultados ---
         frame_tabela = ttk.Frame(self)
         frame_tabela.pack(fill="both", expand=True)
