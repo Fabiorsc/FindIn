@@ -91,7 +91,7 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
     # Se for um arquivo individual:
     if caminho.is_file():
         if callback_progresso:
-            callback_progresso(1, 1, 0)
+            callback_progresso(1, 1)
         return _buscar_em_arquivo(caminho, termo_busca), False
 
     # Se for um diretório:
