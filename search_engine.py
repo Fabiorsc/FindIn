@@ -122,6 +122,8 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
                 break
 
             res = future.result()
+            if re.search(re.escape(termo_busca), futures[future].name, re.IGNORECASE):
+                todos_resultados.append({"arquivo": str(futures[future]), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
             if res:
                 todos_resultados.extend(res)
             
