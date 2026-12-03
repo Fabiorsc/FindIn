@@ -103,9 +103,18 @@ class SearchForm(ttk.Frame):
 
         self.tabela.bind("<Double-1>", self._abrir_arquivo_selecionado)
 
+
     def _selecionar_local(self):
+        menu = tk.Menu(self, tearoff=0)
+        menu.add_command(label="Selecionar arquivo", command=self._selecionar_arquivo)
+        menu.add_command(label="Selecionar pasta", command=self._selecionar_pasta)
+        x = self.btn_procurar.winfo_rootx()
+        y = self.btn_procurar.winfo_rooty() + self.btn_procurar.winfo_height()
+        menu.post(x, y)
+
+    def _selecionar_arquivo(self):
         caminho = filedialog.askopenfilename(
-            title="Selecione um arquivo ou escolha um arquivo dentro da pasta desejada",
+            title="Selecione um arquivo",
             filetypes=[
                 ("Todos os documentos suportados", "*.txt *.docx *.xlsx *.pdf *.log *.py *.json *.csv"),
                 ("Documentos PDF", "*.pdf"),
@@ -117,6 +126,12 @@ class SearchForm(ttk.Frame):
         )
         if caminho:
             self.combo_pasta.set(caminho)
+
+    def _selecionar_pasta(self):
+        caminho = filedialog.askdirectory(title="Selecione uma pasta")
+        if caminho:
+            self.combo_pasta.set(caminho)
+
 
     def _definir_estado_interface(self, bloqueado: bool):
         """Bloqueia ou libera todos os controles da tela."""
