@@ -74,7 +74,7 @@ class SearchForm(ttk.Frame):
         self.lbl_cancelar.pack_forget()
 
         # --- Rodapé: Informações do sistema ---
-        frame_rodape = ttk.Frame(self, relief="sunken", padding=(6, 3))
+        frame_rodape = ttk.Frame(self, padding=(6, 2))
         frame_rodape.pack(side="bottom", fill="x", pady=(5, 0))
 
         self.lbl_search_core = ttk.Label(frame_rodape, text=f"search core: {search_engine.NUM_THREADS}", foreground="#777777")
