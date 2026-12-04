@@ -113,8 +113,8 @@ class SearchForm(ttk.Frame):
 
     def _selecionar_local(self):
         menu = tk.Menu(self, tearoff=0)
-        menu.add_command(label="Selecionar arquivo", command=self._selecionar_arquivo)
-        menu.add_command(label="Selecionar pasta", command=self._selecionar_pasta)
+        menu.add_command(label="Procurar em arquivo", command=self._selecionar_arquivo)
+        menu.add_command(label="Procurar em pasta", command=self._selecionar_pasta)
         x = self.btn_procurar.winfo_rootx()
         y = self.btn_procurar.winfo_rooty() + self.btn_procurar.winfo_height()
         menu.post(x, y)
