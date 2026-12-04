@@ -110,7 +110,6 @@ class SearchForm(ttk.Frame):
 
         self.tabela.bind("<Double-1>", self._abrir_arquivo_selecionado)
 
-
     def _selecionar_local(self):
         menu = tk.Menu(self, tearoff=0)
         menu.add_command(label="Procurar em arquivo", command=self._selecionar_arquivo)
@@ -138,7 +137,6 @@ class SearchForm(ttk.Frame):
         caminho = filedialog.askdirectory(title="Selecione uma pasta")
         if caminho:
             self.combo_pasta.set(caminho)
-
 
     def _definir_estado_interface(self, bloqueado: bool):
         """Bloqueia ou libera todos os controles da tela."""
