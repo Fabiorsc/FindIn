@@ -169,31 +169,26 @@ class SearchForm(ttk.Frame):
             self.tabela.delete(row)
 
         self._definir_estado_interface(bloqueado=True)
-        self.cancel_event.clear()
+        self.cancel_event = threading.Event()
 
         self.progress_bar["value"] = 0
         self.lbl_status.config(text="Iniciando busca...", foreground="#000000")
         self.lbl_cancelar.pack(side="right", anchor="e")
 
-        threading.Thread(target=self._executar_busca, args=(local, termo), daemon=True).start()
+        threading.Thread(target=self._executar_busca, args=(local, termo, self.cancel_event), daemon=True).start()
 
-    def _atualizar_progresso_gui(self, processados, total):
-        if self.cancel_event.is_set():
+    def _atualizar_progresso_gui(self, processados, lidos, cancel_event):
+        if cancel_event.is_set():
             return
 
-        porcentagem = (processados / total) * 100 if total > 0 else 0
-        self.progress_bar["value"] = porcentagem
+        self.lbl_status.config(text=f"Processados: {processados} / Lidos: {lidos}")
 
-        self.lbl_status.config(
-            text=f"Analisando: {processados}/{total} ({porcentagem:.1f}%)"
-        )
-
-    def _executar_busca(self, local, termo):
+    def _executar_busca(self, local, termo, cancel_event):
         def callback(proc, tot):
-            self.parent.after(0, self._atualizar_progresso_gui, proc, tot)
+            self.parent.after(0, self._atualizar_progresso_gui, proc, tot, cancel_event)
 
         resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
-            local, termo, callback_progresso=callback, cancel_event=self.cancel_event
+            local, termo, callback_progresso=callback, cancel_event=cancel_event
         )
         self.parent.after(0, self._exibir_resultados, resultados, foi_cancelado)
 
