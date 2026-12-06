@@ -1,8 +1,11 @@
 import os
 import re
+import time
 import warnings
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from queue import Queue, Empty, Full
+from threading import Thread, Lock
+from concurrent.futures import ThreadPoolExecutor
 
 import docx
 import openpyxl
@@ -108,49 +111,122 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
     if not caminho.exists():
         return [], False
 
-    # Se for um arquivo individual:
     if caminho.is_file():
         if callback_progresso:
             callback_progresso(1, 1)
         resultados = _buscar_em_arquivo(caminho, termo_busca, cancel_event)
         return resultados, bool(cancel_event and cancel_event.is_set())
 
-    # Se for um diretório:
     padrao = f"*.{extensao}" if extensao != "*" else "*"
-    arquivos = [
-        p for p in caminho.rglob(padrao) 
-        if p.is_file() and not p.name.startswith("~$")
-    ]
+    fila_arquivos = Queue(maxsize=NUM_THREADS * 2)
+    fim_descoberta = object()
+    descoberta_concluida = False
+    contador_lidos = [0]
+    lock_lidos = Lock()
 
-    total_arquivos = len(arquivos)
+    def produzir_arquivos():
+        try:
+            for arquivo in caminho.rglob(padrao):
+                if cancel_event and cancel_event.is_set():
+                    break
+                if arquivo.is_file() and not arquivo.name.startswith("~$"):
+                    while not (cancel_event and cancel_event.is_set()):
+                        try:
+                            fila_arquivos.put(arquivo, timeout=0.1)
+                            with lock_lidos:
+                                contador_lidos[0] += 1
+                            break
+                        except Full:
+                            continue
+        finally:
+            while not (cancel_event and cancel_event.is_set()):
+                try:
+                    fila_arquivos.put(fim_descoberta, timeout=0.1)
+                    break
+                except Full:
+                    continue
+
+    produtor = Thread(target=produzir_arquivos, daemon=True)
+    produtor.start()
+
     todos_resultados = []
+    futures = {}
     processados = 0
-    foi_cancelado = False
+    enviados_inicialmente = 0
+    carga_inicial = NUM_THREADS * 2
+    executor = ThreadPoolExecutor(max_workers=NUM_THREADS)
 
-    if total_arquivos == 0:
-        return [], False
+    def enviar_arquivos(limite):
+        nonlocal enviados_inicialmente
+        enviados = 0
+        while enviados < limite and not (cancel_event and cancel_event.is_set()):
+            try:
+                arquivo = fila_arquivos.get_nowait()
+            except Empty:
+                break
+            if arquivo is fim_descoberta:
+                nonlocal_descoberta[0] = True
+                break
+            future = executor.submit(_buscar_em_arquivo, arquivo, termo_busca, cancel_event)
+            futures[future] = arquivo
+            enviados += 1
+            enviados_inicialmente += 1
+        return enviados
 
-    with ThreadPoolExecutor(max_workers=NUM_THREADS) as executor:
-        futures = {executor.submit(_buscar_em_arquivo, arq, termo_busca, cancel_event): arq for arq in arquivos}
-        
-        for future in as_completed(futures):
-            # Verifica se o utilizador pediu para cancelar
+    nonlocal_descoberta = [False]
+
+    try:
+        while True:
             if cancel_event and cancel_event.is_set():
-                foi_cancelado = True
-                # Cancela as buscas que ainda aguardam na fila. As que já começaram continuam até terminar.
-                # Ao sair do with, o programa aguarda essas buscas em andamento, mas seus resultados não são recolhidos.
+                for future in futures:
+                    future.cancel()
                 executor.shutdown(wait=False, cancel_futures=True)
                 break
 
-            res = future.result()
-            if re.search(re.escape(termo_busca), futures[future].name, re.IGNORECASE):
-                todos_resultados.append({"arquivo": str(futures[future]), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
-            if res:
-                todos_resultados.extend(res)
-            
-            processados += 1
-            
-            if callback_progresso:
-                callback_progresso(processados, total_arquivos)
+            # Primeiro abastece o executor; depois coleta os Futures concluídos.
+            if enviados_inicialmente < carga_inicial:
+                enviar_arquivos(carga_inicial - enviados_inicialmente)
+            else:
+                futures_aguardando = sum(1 for future in futures if not future.done() and not future.running())
+                enviar_arquivos(max(0, NUM_THREADS - futures_aguardando))
 
+            if nonlocal_descoberta[0] and fila_arquivos.empty():
+                descoberta_concluida = True
+
+            concluidos = [future for future in futures if future.done()]
+            for future in concluidos:
+                if cancel_event and cancel_event.is_set():
+                    break
+                arquivo = futures.pop(future)
+                res = future.result()
+                if re.search(re.escape(termo_busca), arquivo.name, re.IGNORECASE):
+                    todos_resultados.append({"arquivo": str(arquivo), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
+                if res:
+                    todos_resultados.extend(res)
+                processados += 1
+
+            if callback_progresso:
+                with lock_lidos:
+                    lidos = contador_lidos[0]
+                callback_progresso(processados, lidos)
+
+            if cancel_event and cancel_event.is_set():
+                continue
+            if descoberta_concluida and not futures:
+                break
+
+            if not concluidos and not futures and fila_arquivos.empty():
+                time.sleep(0.01)
+            elif not concluidos:
+                time.sleep(0.005)
+
+    finally:
+        if cancel_event and cancel_event.is_set():
+            executor.shutdown(wait=False, cancel_futures=True)
+        else:
+            executor.shutdown(wait=True)
+        if produtor.is_alive() and (cancel_event and cancel_event.is_set()):
+            produtor.join(timeout=0.2)
+
+    foi_cancelado = bool(cancel_event and cancel_event.is_set())
     return todos_resultados, foi_cancelado
