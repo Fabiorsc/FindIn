@@ -1,11 +1,12 @@
 import os
 from queue import Queue, Empty, Full
 import re
-from threading import Thread, Lock
 import time
 import warnings
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from queue import Queue, Empty, Full
+from threading import Thread, Lock
+from concurrent.futures import ThreadPoolExecutor
 
 import docx
 import openpyxl
@@ -194,6 +195,7 @@ def _buscar_em_arquivo(caminho_arquivo, termo_busca, cancel_event=None):
 
 
 
+
 def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_progresso=None, cancel_event=None):
     caminho = Path(caminho_alvo)
     if not caminho.exists():
@@ -206,7 +208,7 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
         return resultados, bool(cancel_event and cancel_event.is_set())
 
     padrao = f"*.{extensao}" if extensao != "*" else "*"
-    fila_arquivos = Queue(maxsize=NUM_THREADS * 2)
+    fila_arquivos = Queue()
     fim_descoberta = object()
     contador_lidos = [0]
     lock_lidos = Lock()
@@ -218,28 +220,17 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
                 if cancel_event and cancel_event.is_set():
                     break
                 if arquivo.is_file() and not arquivo.name.startswith("~$"):
-                    while not (cancel_event and cancel_event.is_set()):
-                        try:
-                            fila_arquivos.put(arquivo, timeout=0.1)
-                            with lock_lidos:
-                                contador_lidos[0] += 1
-                            break
-                        except Full:
-                            continue
+                    fila_arquivos.put(arquivo)
+                    with lock_lidos:
+                        contador_lidos[0] += 1
         finally:
-            while not (cancel_event and cancel_event.is_set()):
-                try:
-                    fila_arquivos.put(fim_descoberta, timeout=0.1)
-                    break
-                except Full:
-                    continue
+            fila_arquivos.put(fim_descoberta)
 
     produtor = Thread(target=produzir_arquivos, daemon=True)
     produtor.start()
 
     todos_resultados = []
-    futures = set()
-    arquivos_por_future = {}
+    futures = {}
     processados = 0
     enviados_inicialmente = 0
     carga_inicial = NUM_THREADS * 2
@@ -261,8 +252,7 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
                 break
 
             future = executor.submit(_buscar_em_arquivo, arquivo, termo_busca, cancel_event)
-            futures.add(future)
-            arquivos_por_future[future] = arquivo
+            futures[future] = arquivo
             enviados += 1
             enviados_inicialmente += 1
 
@@ -291,8 +281,7 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
                 if cancel_event and cancel_event.is_set():
                     break
 
-                arquivo = arquivos_por_future.pop(future)
-                futures.remove(future)
+                arquivo = futures.pop(future)
                 res = future.result()
 
                 if re.search(re.escape(termo_busca), arquivo.name, re.IGNORECASE):
@@ -312,9 +301,9 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
                     ultimo_progresso = progresso_atual
 
             if cancel_event and cancel_event.is_set():
-                continue
+                break
 
-            if descoberta_concluida[0] and fila_arquivos.empty() and not futures:
+            if descoberta_concluida[0] and not futures:
                 break
 
             if not concluidos:
@@ -327,4 +316,3 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
 
     foi_cancelado = bool(cancel_event and cancel_event.is_set())
     return todos_resultados, foi_cancelado
-

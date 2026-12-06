@@ -154,30 +154,6 @@ class SearchForm(ttk.Frame):
         self.lbl_cancelar.pack_forget()
         self.lbl_status.config(text="Cancelando...", foreground="#cc0000")
 
-    # def _iniciar_busca(self):
-        local = self.combo_pasta.get().strip()
-        termo = self.combo_termo.get().strip()
-
-        if not local or not termo:
-            messagebox.showwarning("Aviso", "Preencha o local e o texto de busca.")
-            return
-
-        history_manager.salvar_busca(local, termo)
-        
-        # Limpa tabela
-        for row in self.tabela.get_children():
-            self.tabela.delete(row)
-
-        self._definir_estado_interface(bloqueado=True)
-        self.cancel_event.clear()
-
-        self.progress_bar["value"] = 0
-        self.lbl_status.config(text="Iniciando busca...", foreground="#000000")
-        self.lbl_cancelar.pack(side="right", anchor="e")
-
-        threading.Thread(target=self._executar_busca, args=(local, termo), daemon=True).start()
-
-
     def _iniciar_busca(self):
         local = self.combo_pasta.get().strip()
         termo = self.combo_termo.get().strip()
@@ -202,25 +178,13 @@ class SearchForm(ttk.Frame):
         threading.Thread(target=self._executar_busca, args=(local, termo, cancel_event), daemon=True).start()
 
 
-    # def _atualizar_progresso_gui(self, processados, total):
-    #     if self.cancel_event.is_set():
-    #         return
-
-    #     porcentagem = (processados / total) * 100 if total > 0 else 0
-    #     self.progress_bar["value"] = porcentagem
-
-    #     self.lbl_status.config(
-    #         text=f"Analisando: {processados}/{total} ({porcentagem:.1f}%)"
-    #     )
-
-
     def _atualizar_progresso_gui(self, processados, lidos, cancel_event):
         if cancel_event.is_set():
             return
 
         self.lbl_status.config(text=f"Processados: {processados} / Lidos: {lidos}", foreground="#000000")
             
-            
+        
     def _executar_busca(self, local, termo, cancel_event):
         def callback(proc, tot):
             self.parent.after(0, self._atualizar_progresso_gui, proc, tot, cancel_event)
