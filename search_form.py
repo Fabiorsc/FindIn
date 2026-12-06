@@ -154,7 +154,7 @@ class SearchForm(ttk.Frame):
         self.lbl_cancelar.pack_forget()
         self.lbl_status.config(text="Cancelando...", foreground="#cc0000")
 
-    def _iniciar_busca(self):
+    # def _iniciar_busca(self):
         local = self.combo_pasta.get().strip()
         termo = self.combo_termo.get().strip()
 
@@ -177,62 +177,81 @@ class SearchForm(ttk.Frame):
 
         threading.Thread(target=self._executar_busca, args=(local, termo), daemon=True).start()
 
-    def _atualizar_progresso_gui(self, processados, total):
-        if self.cancel_event.is_set():
+
+    def _iniciar_busca(self):
+        local = self.combo_pasta.get().strip()
+        termo = self.combo_termo.get().strip()
+
+        if not local or not termo:
+            messagebox.showwarning("Aviso", "Preencha o local e o texto de busca.")
             return
 
-        porcentagem = (processados / total) * 100 if total > 0 else 0
-        self.progress_bar["value"] = porcentagem
+        history_manager.salvar_busca(local, termo)
 
-        self.lbl_status.config(
-            text=f"Analisando: {processados}/{total} ({porcentagem:.1f}%)"
-        )
+        for row in self.tabela.get_children():
+            self.tabela.delete(row)
 
-    def _executar_busca(self, local, termo):
+        self._definir_estado_interface(bloqueado=True)
+        cancel_event = threading.Event()
+        self.cancel_event = cancel_event
+
+        self.progress_bar["value"] = 0
+        self.lbl_status.config(text="Iniciando busca...", foreground="#000000")
+        self.lbl_cancelar.pack(side="right", anchor="e")
+
+        threading.Thread(target=self._executar_busca, args=(local, termo, cancel_event), daemon=True).start()
+
+
+    # def _atualizar_progresso_gui(self, processados, total):
+    #     if self.cancel_event.is_set():
+    #         return
+
+    #     porcentagem = (processados / total) * 100 if total > 0 else 0
+    #     self.progress_bar["value"] = porcentagem
+
+    #     self.lbl_status.config(
+    #         text=f"Analisando: {processados}/{total} ({porcentagem:.1f}%)"
+    #     )
+
+
+    def _atualizar_progresso_gui(self, processados, lidos, cancel_event):
+        if cancel_event.is_set():
+            return
+
+        self.lbl_status.config(text=f"Processados: {processados} / Lidos: {lidos}", foreground="#000000")
+            
+            
+    def _executar_busca(self, local, termo, cancel_event):
         def callback(proc, tot):
-            self.parent.after(0, self._atualizar_progresso_gui, proc, tot)
+            self.parent.after(0, self._atualizar_progresso_gui, proc, tot, cancel_event)
 
         resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
-            local, termo, callback_progresso=callback, cancel_event=self.cancel_event
+            local, termo, callback_progresso=callback, cancel_event=cancel_event
         )
-        self.parent.after(0, self._exibir_resultados, resultados, foi_cancelado)
+        self.parent.after(0, self._exibir_resultados, resultados, foi_cancelado, cancel_event)
 
-    def _exibir_resultados(self, resultados, foi_cancelado):
-        # 1. Trata a interrupção/cancelamento
-        if foi_cancelado or self.cancel_event.is_set():
-            # Exibe o alerta modal
+
+    
+    def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
+        if foi_cancelado or cancel_event.is_set():
             messagebox.showinfo("FindIn", "Busca cancelada pelo usuário!")
-            
-            # Preenche a tabela com o que foi coletado até a interrupção
+
             if resultados:
                 for item in resultados:
                     nome_arquivo = os.path.basename(item["arquivo"])
                     caminho_completo = item["arquivo"]
+                    self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo))
 
-                    self.tabela.insert(
-                        "", 
-                        "end", 
-                        values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo)
-                    )
-
-            # Restaura a interface e exibe contagem com texto preto
             self.lbl_cancelar.pack_forget()
             self._definir_estado_interface(bloqueado=False)
-            
+
             total_parcial = len(resultados)
             if total_parcial > 0:
-                self.lbl_status.config(
-                    text=f"{total_parcial} ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", 
-                    foreground="#000000"
-                )
+                self.lbl_status.config(text=f"{total_parcial} ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", foreground="#000000")
             else:
-                self.lbl_status.config(
-                    text="0 ocorrência(s) encontrada(s).", 
-                    foreground="#000000"
-                )
+                self.lbl_status.config(text="0 ocorrência(s) encontrada(s).", foreground="#000000")
             return
 
-        # 2. Caso a busca tenha concluído normalmente
         self.lbl_cancelar.pack_forget()
         self._definir_estado_interface(bloqueado=False)
 
@@ -244,17 +263,10 @@ class SearchForm(ttk.Frame):
             for item in resultados:
                 nome_arquivo = os.path.basename(item["arquivo"])
                 caminho_completo = item["arquivo"]
+                self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo))
 
-                self.tabela.insert(
-                    "", 
-                    "end", 
-                    values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo)
-                )
+            self.lbl_status.config(text=f"Busca concluída! {len(resultados)} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
 
-            self.lbl_status.config(
-                text=f"Busca concluída! {len(resultados)} ocorrência(s) encontrada(s). Double-click para abrir.", 
-                foreground="#008800"
-            )
 
     def _abrir_arquivo_selecionado(self, event):
         item_selecionado = self.tabela.selection()
