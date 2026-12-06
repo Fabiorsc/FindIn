@@ -154,6 +154,7 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
     processados = 0
     enviados_inicialmente = 0
     carga_inicial = NUM_THREADS * 2
+    ultimo_progresso = None
     executor = ThreadPoolExecutor(max_workers=NUM_THREADS)
 
     def enviar_arquivos(limite):
@@ -208,7 +209,10 @@ def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_prog
             if callback_progresso:
                 with lock_lidos:
                     lidos = contador_lidos[0]
-                callback_progresso(processados, lidos)
+                progresso_atual = (processados, lidos)
+                if progresso_atual != ultimo_progresso:
+                    callback_progresso(processados, lidos)
+                    ultimo_progresso = progresso_atual
 
             if cancel_event and cancel_event.is_set():
                 continue
