@@ -9,6 +9,9 @@ from pypdf import PdfReader
 
 
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
+excluded_files = {".exe", ".dll", ".so", ".bin", ".pyc", ".class", ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".ico", 
+                  ".mp3", ".wav", ".mp4", ".avi", ".mkv", ".mov", ".flv", ".wmv", ".zip", ".rar", ".7z", ".tar", ".gz", ".iso", ".dmg", ".pkg",
+                  ".db", }
 
 
 def _ler_texto_plano(caminho, cancel_event=None):
