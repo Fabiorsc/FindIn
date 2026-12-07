@@ -75,12 +75,18 @@ class SearchForm(ttk.Frame):
         # --- Rodapé: Informações do sistema ---
         frame_rodape = ttk.Frame(self, padding=(6, 2))
         frame_rodape.pack(side="bottom", fill="x", pady=(5, 0))
+        frame_rodape.columnconfigure(0, weight=1)
+        frame_rodape.columnconfigure(1, weight=1)
+        frame_rodape.columnconfigure(2, weight=1)
 
-        self.lbl_resumo = ttk.Label(frame_rodape, text="Processados: 0 | Tempo: 00:00:00", foreground="#777777")
-        self.lbl_resumo.pack(side="right", anchor="e", padx=(0, 15))
+        self.lbl_processados_rodape = ttk.Label(frame_rodape, text="Processados: 0", foreground="#777777")
+        self.lbl_processados_rodape.grid(row=0, column=0, sticky="w")
+
+        self.lbl_tempo = ttk.Label(frame_rodape, text="Tempo: 00:00:00", foreground="#777777")
+        self.lbl_tempo.grid(row=0, column=1)
 
         self.lbl_search_core = ttk.Label(frame_rodape, text=f"search core: {search_engine.NUM_THREADS}", foreground="#777777")
-        self.lbl_search_core.pack(side="right", anchor="e")
+        self.lbl_search_core.grid(row=0, column=2, sticky="e")
 
         # --- Painel Inferior: Tabela de Resultados ---
         frame_tabela = ttk.Frame(self)
@@ -158,7 +164,8 @@ class SearchForm(ttk.Frame):
             return
 
         tempo_decorrido = time.perf_counter() - self.inicio_busca
-        self.lbl_resumo.config(text=f"Processados: {self.progresso_processados} | Tempo: {self._formatar_tempo(tempo_decorrido)}")
+        self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
+        self.lbl_tempo.config(text=f"Tempo: {self._formatar_tempo(tempo_decorrido)}")
         self.timer_id = self.after(1000, self._atualizar_cronometro)
 
     def _finalizar_cronometro(self):
@@ -168,7 +175,8 @@ class SearchForm(ttk.Frame):
 
         if self.inicio_busca is not None:
             tempo_decorrido = time.perf_counter() - self.inicio_busca
-            self.lbl_resumo.config(text=f"Processados: {self.progresso_processados} | Tempo: {self._formatar_tempo(tempo_decorrido)}")
+            self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
+            self.lbl_tempo.config(text=f"Tempo: {self._formatar_tempo(tempo_decorrido)}")
             self.inicio_busca = None
 
     def _solicitar_cancelamento(self, event=None):
@@ -206,7 +214,8 @@ class SearchForm(ttk.Frame):
         self.lbl_cancelar.pack(side="right", anchor="e")
 
         self.inicio_busca = time.perf_counter()
-        self.lbl_resumo.config(text="Processados: 0 | Tempo: 00:00:00")
+        self.lbl_processados_rodape.config(text="Processados: 0")
+        self.lbl_tempo.config(text="Tempo: 00:00:00")
         self._atualizar_cronometro()
 
         threading.Thread(target=self._executar_busca, args=(local, termo, cancel_event), daemon=True).start()
@@ -221,7 +230,7 @@ class SearchForm(ttk.Frame):
         elif tipo == "processados":
             self.progresso_processados = valor
             self.lbl_processados.config(text=f"Processados: {valor}")
-            self.lbl_resumo.config(text=f"Processados: {valor} | Tempo: {self._formatar_tempo(time.perf_counter() - self.inicio_busca)}")
+            self.lbl_processados_rodape.config(text=f"Processados: {valor}")
 
     def _executar_busca(self, local, termo, cancel_event):
         def callback(tipo, valor):
