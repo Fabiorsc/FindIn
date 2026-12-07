@@ -1,0 +1,2160 @@
+
+
+======================================================================
+INÍCIO DA BUSCA: 2026-12-07 10:31:55
+======================================================================
+
+[2026-12-07 10:31:57] ATRASO NA INTERFACE: 1.66 segundos
+Timeout (0:00:05)!
+Thread 0x00001190 [ThreadPoolExecutor-0_15] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000309c [ThreadPoolExecutor-0_14] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 28 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\xml\functions.py", line 81 in localname
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line ??? in content
+  <invalid frame>
+
+Thread 0x00007494 [ThreadPoolExecutor-0_13] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00002afc [ThreadPoolExecutor-0_12] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 22 in _ler_texto_plano
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000030f4 [ThreadPoolExecutor-0_11] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000551c [ThreadPoolExecutor-0_10] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000050e8 [ThreadPoolExecutor-0_9] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007e20 [ThreadPoolExecutor-0_8] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00003288 [ThreadPoolExecutor-0_7] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006410 [ThreadPoolExecutor-0_6] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 22 in _ler_texto_plano
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000559c [ThreadPoolExecutor-0_5] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 22 in _ler_texto_plano
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004cec [ThreadPoolExecutor-0_4] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00001464 [ThreadPoolExecutor-0_3] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 175 in read_properties
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 295 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007284 [ThreadPoolExecutor-0_2] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 23 in _ler_texto_plano
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006f8c [ThreadPoolExecutor-0_1] (most recent call first):
+  File "C:\Program Files\Python314\Lib\pathlib\__init__.py", line 654 in stat
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 82 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007a34 [ThreadPoolExecutor-0_0] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004ac0 [Thread-7 (produzir_arquivos)] (most recent call first):
+  File "C:\Program Files\Python314\Lib\pathlib\__init__.py", line 691 in is_file
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 111 in produzir_arquivos
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000481c [Thread-6 (_executar_busca)] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 233 in buscar_em_pasta
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 160 in buscar_texto_paralelo
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 292 in _executar_busca
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00005328 [pydevd.CheckAliveThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 326 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002a64 [pydevd.CommandThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 280 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00006054 [pydevd.Reader] (most recent call first):
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 227 in _read_line
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 245 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005494 [pydevd.Writer] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\queue.py", line 210 in get
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 390 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00007fe0 (most recent call first):
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1613 in mainloop
+  File "C:\@Fabio\Python\FindIn/main.py", line 76 in main
+  File "C:\@Fabio\Python\FindIn/main.py", line 80 in <module>
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 118 in _run_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 127 in _run_module_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 310 in run_path
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 361 in run_file
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 542 in main
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py", line 71 in <module>
+  File "C:\Program Files\Python314\Lib\runpy.py", line 88 in _run_code
+  File "C:\Program Files\Python314\Lib\runpy.py", line 198 in _run_module_as_main
+Timeout (0:00:05)!
+Thread 0x00001190 [ThreadPoolExecutor-0_15] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 191 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000309c [ThreadPoolExecutor-0_14] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 917 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1197 in _read2
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1165 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1083 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1682 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\styles\stylesheet.py", line 204 in apply_stylesheet
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 301 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007494 [ThreadPoolExecutor-0_13] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 24 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 168 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00002afc [ThreadPoolExecutor-0_12] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\utils\cell.py", line 215 in coordinate_to_tuple
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 202 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000030f4 [ThreadPoolExecutor-0_11] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000551c [ThreadPoolExecutor-0_10] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 916 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1734 in open
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1681 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 175 in read_properties
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 295 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000050e8 [ThreadPoolExecutor-0_9] (most recent call first):
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1301 in feed
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1251 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007e20 [ThreadPoolExecutor-0_8] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00003288 [ThreadPoolExecutor-0_7] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006410 [ThreadPoolExecutor-0_6] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000559c [ThreadPoolExecutor-0_5] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004cec [ThreadPoolExecutor-0_4] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 161 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00001464 [ThreadPoolExecutor-0_3] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007284 [ThreadPoolExecutor-0_2] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\styles\stylesheet.py", line 208 in apply_stylesheet
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 301 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006f8c [ThreadPoolExecutor-0_1] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007a34 [ThreadPoolExecutor-0_0] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 175 in read_properties
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 295 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004ac0 [Thread-7 (produzir_arquivos)] (most recent call first):
+  File "C:\Program Files\Python314\Lib\pathlib\__init__.py", line 691 in is_file
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 111 in produzir_arquivos
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000481c [Thread-6 (_executar_busca)] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 233 in buscar_em_pasta
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 160 in buscar_texto_paralelo
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 292 in _executar_busca
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00005328 [pydevd.CheckAliveThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 326 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002a64 [pydevd.CommandThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 280 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00006054 [pydevd.Reader] (most recent call first):
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 227 in _read_line
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 245 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005494 [pydevd.Writer] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\queue.py", line 210 in get
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 390 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00007fe0 (most recent call first):
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1826 in _configure
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1842 in configure
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 281 in _atualizar_progresso_gui
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 367 in _monitorar_atualizacoes
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 876 in callit
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 2093 in __call__
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1613 in mainloop
+  File "C:\@Fabio\Python\FindIn/main.py", line 76 in main
+  File "C:\@Fabio\Python\FindIn/main.py", line 80 in <module>
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 118 in _run_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 127 in _run_module_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 310 in run_path
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 361 in run_file
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 542 in main
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py", line 71 in <module>
+  File "C:\Program Files\Python314\Lib\runpy.py", line 88 in _run_code
+  File "C:\Program Files\Python314\Lib\runpy.py", line 198 in _run_module_as_main
+
+[2026-12-07 10:32:06] ATRASO NA INTERFACE: 1.89 segundos
+
+[2026-12-07 10:32:07] ATRASO NA INTERFACE: 1.65 segundos
+Timeout (0:00:05)!
+Thread 0x00001190 [ThreadPoolExecutor-0_15] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000309c [ThreadPoolExecutor-0_14] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1453 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 95 in _validate_archive
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 123 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+
+Thread 0x00007494 [ThreadPoolExecutor-0_13] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 916 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1197 in _read2
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1165 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00002afc [ThreadPoolExecutor-0_12] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\xml\functions.py", line ??? in localname
+  <invalid frame>
+
+Thread 0x000030f4 [ThreadPoolExecutor-0_11] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\base.py", line 24 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\base.py", line 47 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 170 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000551c [ThreadPoolExecutor-0_10] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 352 in _EndRecData
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1534 in _RealGetContents
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1471 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 95 in _validate_archive
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 123 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+
+Thread 0x000050e8 [ThreadPoolExecutor-0_9] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007e20 [ThreadPoolExecutor-0_8] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1083 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1682 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 112 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00003288 [ThreadPoolExecutor-0_7] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 199 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006410 [ThreadPoolExecutor-0_6] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 362 in _EndRecData
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1534 in _RealGetContents
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1471 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 95 in _validate_archive
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 123 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+
+Thread 0x0000559c [ThreadPoolExecutor-0_5] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 175 in read_properties
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 295 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004cec [ThreadPoolExecutor-0_4] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\base.py", line 233 in __get__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 179 in content
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00001464 [ThreadPoolExecutor-0_3] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 175 in read_properties
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 295 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007284 [ThreadPoolExecutor-0_2] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 45 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 153 in read_workbook
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 293 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006f8c [ThreadPoolExecutor-0_1] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007a34 [ThreadPoolExecutor-0_0] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004ac0 [Thread-7 (produzir_arquivos)] (most recent call first):
+  File "C:\Program Files\Python314\Lib\glob.py", line 555 in scandir
+  File "C:\Program Files\Python314\Lib\glob.py", line 454 in select_wildcard
+  File "C:\Program Files\Python314\Lib\glob.py", line 524 in select_recursive_step
+  File "C:\Program Files\Python314\Lib\glob.py", line 501 in select_recursive
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 108 in produzir_arquivos
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000481c [Thread-6 (_executar_busca)] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 233 in buscar_em_pasta
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 160 in buscar_texto_paralelo
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 292 in _executar_busca
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00005328 [pydevd.CheckAliveThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 326 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002a64 [pydevd.CommandThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 280 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00006054 [pydevd.Reader] (most recent call first):
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 227 in _read_line
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 245 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005494 [pydevd.Writer] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\queue.py", line 210 in get
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 390 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00007fe0 (most recent call first):
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 888 in after
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 141 in _monitorar_interface
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 876 in callit
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 2093 in __call__
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1613 in mainloop
+  File "C:\@Fabio\Python\FindIn/main.py", line 76 in main
+  File "C:\@Fabio\Python\FindIn/main.py", line 80 in <module>
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 118 in _run_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 127 in _run_module_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 310 in run_path
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 361 in run_file
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 542 in main
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py", line 71 in <module>
+  File "C:\Program Files\Python314\Lib\runpy.py", line 88 in _run_code
+  File "C:\Program Files\Python314\Lib\runpy.py", line 198 in _run_module_as_main
+
+[2026-12-07 10:32:13] ATRASO NA INTERFACE: 1.63 segundos
+
+[2026-12-07 10:32:15] ATRASO NA INTERFACE: 1.57 segundos
+Timeout (0:00:05)!
+Thread 0x00001190 [ThreadPoolExecutor-0_15] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 24 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 168 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000309c [ThreadPoolExecutor-0_14] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\styles\stylesheet.py", line 208 in apply_stylesheet
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 301 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007494 [ThreadPoolExecutor-0_13] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\utils\cell.py", line 215 in coordinate_to_tuple
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 202 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00002afc [ThreadPoolExecutor-0_12] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line ??? in _read1
+  <invalid frame>
+
+Thread 0x000030f4 [ThreadPoolExecutor-0_11] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 27 in <genexpr>
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 27 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 168 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000551c [ThreadPoolExecutor-0_10] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1083 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1682 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 187 in read_theme
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 299 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000050e8 [ThreadPoolExecutor-0_9] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 24 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 169 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007e20 [ThreadPoolExecutor-0_8] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00003288 [ThreadPoolExecutor-0_7] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006410 [ThreadPoolExecutor-0_6] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\styles\stylesheet.py", line 208 in apply_stylesheet
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 301 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000559c [ThreadPoolExecutor-0_5] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 45 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 153 in read_workbook
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 293 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004cec [ThreadPoolExecutor-0_4] (most recent call first):
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1301 in feed
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1251 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00001464 [ThreadPoolExecutor-0_3] (most recent call first):
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1301 in feed
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1251 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007284 [ThreadPoolExecutor-0_2] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006f8c [ThreadPoolExecutor-0_1] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 916 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1197 in _read2
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1165 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007a34 [ThreadPoolExecutor-0_0] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004ac0 [Thread-7 (produzir_arquivos)] (most recent call first):
+  File "C:\Program Files\Python314\Lib\glob.py", line 556 in scandir
+  File "C:\Program Files\Python314\Lib\glob.py", line 506 in select_recursive_step
+  File "C:\Program Files\Python314\Lib\glob.py", line 501 in select_recursive
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 108 in produzir_arquivos
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000481c [Thread-6 (_executar_busca)] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 233 in buscar_em_pasta
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 160 in buscar_texto_paralelo
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 292 in _executar_busca
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00005328 [pydevd.CheckAliveThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 326 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002a64 [pydevd.CommandThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 280 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00006054 [pydevd.Reader] (most recent call first):
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 227 in _read_line
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 245 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005494 [pydevd.Writer] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\queue.py", line 210 in get
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 390 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00007fe0 (most recent call first):
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 710 in deletecommand
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 879 in callit
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 2093 in __call__
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1613 in mainloop
+  File "C:\@Fabio\Python\FindIn/main.py", line 76 in main
+  File "C:\@Fabio\Python\FindIn/main.py", line 80 in <module>
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 118 in _run_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 127 in _run_module_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 310 in run_path
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 361 in run_file
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 542 in main
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py", line 71 in <module>
+  File "C:\Program Files\Python314\Lib\runpy.py", line 88 in _run_code
+  File "C:\Program Files\Python314\Lib\runpy.py", line 198 in _run_module_as_main
+
+[2026-12-07 10:32:16] ATRASO NA INTERFACE: 1.86 segundos
+
+[2026-12-07 10:32:18] ATRASO NA INTERFACE: 2.00 segundos
+
+[2026-12-07 10:32:20] ATRASO NA INTERFACE: 1.54 segundos
+Timeout (0:00:05)!
+Thread 0x00001190 [ThreadPoolExecutor-0_15] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\base.py", line ??? in __set__
+  <invalid frame>
+
+Thread 0x0000309c [ThreadPoolExecutor-0_14] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007494 [ThreadPoolExecutor-0_13] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00002afc [ThreadPoolExecutor-0_12] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 50 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000030f4 [ThreadPoolExecutor-0_11] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000551c [ThreadPoolExecutor-0_10] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 45 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 153 in read_workbook
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 293 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000050e8 [ThreadPoolExecutor-0_9] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007e20 [ThreadPoolExecutor-0_8] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 24 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 168 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00003288 [ThreadPoolExecutor-0_7] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006410 [ThreadPoolExecutor-0_6] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 917 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1734 in open
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1681 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 175 in read_properties
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 295 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000559c [ThreadPoolExecutor-0_5] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004cec [ThreadPoolExecutor-0_4] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00001464 [ThreadPoolExecutor-0_3] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007284 [ThreadPoolExecutor-0_2] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\base.py", line 24 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 31 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 169 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006f8c [ThreadPoolExecutor-0_1] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 45 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 153 in read_workbook
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 293 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007a34 [ThreadPoolExecutor-0_0] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1453 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 95 in _validate_archive
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 123 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+
+Thread 0x00004ac0 [Thread-7 (produzir_arquivos)] (most recent call first):
+  File "C:\Program Files\Python314\Lib\pathlib\__init__.py", line 691 in is_file
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 111 in produzir_arquivos
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000481c [Thread-6 (_executar_busca)] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 233 in buscar_em_pasta
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 160 in buscar_texto_paralelo
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 292 in _executar_busca
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00005328 [pydevd.CheckAliveThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 326 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002a64 [pydevd.CommandThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 280 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00006054 [pydevd.Reader] (most recent call first):
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 227 in _read_line
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 245 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005494 [pydevd.Writer] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\queue.py", line 210 in get
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 390 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00007fe0 (most recent call first):
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1826 in _configure
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1842 in configure
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 216 in _atualizar_cronometro
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 876 in callit
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 2093 in __call__
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1613 in mainloop
+  File "C:\@Fabio\Python\FindIn/main.py", line 76 in main
+  File "C:\@Fabio\Python\FindIn/main.py", line 80 in <module>
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 118 in _run_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 127 in _run_module_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 310 in run_path
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 361 in run_file
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 542 in main
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py", line 71 in <module>
+  File "C:\Program Files\Python314\Lib\runpy.py", line 88 in _run_code
+  File "C:\Program Files\Python314\Lib\runpy.py", line 198 in _run_module_as_main
+
+[2026-12-07 10:32:22] ATRASO NA INTERFACE: 1.79 segundos
+Timeout (0:00:05)!
+Thread 0x00001190 [ThreadPoolExecutor-0_15] (most recent call first):
+  File "C:\Program Files\Python314\Lib\re\__init__.py", line 177 in search
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 97 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000309c [ThreadPoolExecutor-0_14] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\styles\stylesheet.py", line 208 in apply_stylesheet
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 301 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007494 [ThreadPoolExecutor-0_13] (most recent call first):
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1301 in feed
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1251 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00002afc [ThreadPoolExecutor-0_12] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000030f4 [ThreadPoolExecutor-0_11] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000551c [ThreadPoolExecutor-0_10] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 352 in _EndRecData
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1534 in _RealGetContents
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1471 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 95 in _validate_archive
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 123 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+
+Thread 0x000050e8 [ThreadPoolExecutor-0_9] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\xml\functions.py", line 77 in localname
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 74 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007e20 [ThreadPoolExecutor-0_8] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 52 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00003288 [ThreadPoolExecutor-0_7] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006410 [ThreadPoolExecutor-0_6] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000559c [ThreadPoolExecutor-0_5] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004cec [ThreadPoolExecutor-0_4] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 917 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1197 in _read2
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1165 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00001464 [ThreadPoolExecutor-0_3] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\base.py", line 68 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\nested.py", line 33 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 167 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007284 [ThreadPoolExecutor-0_2] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 917 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1197 in _read2
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1165 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006f8c [ThreadPoolExecutor-0_1] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 190 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007a34 [ThreadPoolExecutor-0_0] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\packaging\relationship.py", line 113 in get_dependents
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 39 in rels
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 86 in find_sheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 214 in read_worksheets
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 303 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004ac0 [Thread-7 (produzir_arquivos)] (most recent call first):
+  File "C:\Program Files\Python314\Lib\glob.py", line 556 in scandir
+  File "C:\Program Files\Python314\Lib\glob.py", line 506 in select_recursive_step
+  File "C:\Program Files\Python314\Lib\glob.py", line 501 in select_recursive
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 108 in produzir_arquivos
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000481c [Thread-6 (_executar_busca)] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 233 in buscar_em_pasta
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 160 in buscar_texto_paralelo
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 292 in _executar_busca
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00005328 [pydevd.CheckAliveThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 326 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002a64 [pydevd.CommandThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 280 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00006054 [pydevd.Reader] (most recent call first):
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 227 in _read_line
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 245 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005494 [pydevd.Writer] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\queue.py", line 210 in get
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 390 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00007fe0 (most recent call first):
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1613 in mainloop
+  File "C:\@Fabio\Python\FindIn/main.py", line 76 in main
+  File "C:\@Fabio\Python\FindIn/main.py", line 80 in <module>
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 118 in _run_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 127 in _run_module_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 310 in run_path
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 361 in run_file
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 542 in main
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py", line 71 in <module>
+  File "C:\Program Files\Python314\Lib\runpy.py", line 88 in _run_code
+  File "C:\Program Files\Python314\Lib\runpy.py", line 198 in _run_module_as_main
+
+[2026-12-07 10:32:26] ATRASO NA INTERFACE: 1.67 segundos
+Timeout (0:00:05)!
+Thread 0x00001190 [ThreadPoolExecutor-0_15] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\utils\cell.py", line 211 in coordinate_to_tuple
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 202 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000309c [ThreadPoolExecutor-0_14] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 135 in read_manifest
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 289 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007494 [ThreadPoolExecutor-0_13] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00002afc [ThreadPoolExecutor-0_12] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000030f4 [ThreadPoolExecutor-0_11] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000551c [ThreadPoolExecutor-0_10] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 917 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1197 in _read2
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1165 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1083 in read
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1682 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 187 in read_theme
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 299 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x000050e8 [ThreadPoolExecutor-0_9] (most recent call first):
+  File "C:\Program Files\Python314\Lib\re\__init__.py", line 177 in search
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 97 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007e20 [ThreadPoolExecutor-0_8] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\xml\functions.py", line 78 in localname
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  <invalid frame>
+
+Thread 0x00003288 [ThreadPoolExecutor-0_7] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\utils\cell.py", line 215 in coordinate_to_tuple
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 202 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006410 [ThreadPoolExecutor-0_6] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\styles\stylesheet.py", line 208 in apply_stylesheet
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 301 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000559c [ThreadPoolExecutor-0_5] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 45 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 153 in read_workbook
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 293 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004cec [ThreadPoolExecutor-0_4] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1112 in _update_crc
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1187 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00001464 [ThreadPoolExecutor-0_3] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\sequence.py", line 27 in __set__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\cell\text.py", line 168 in __init__
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\descriptors\serialisable.py", line 103 in from_tree
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 242 in parse_cell
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 303 in parse_row
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 167 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007284 [ThreadPoolExecutor-0_2] (most recent call first):
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1173 in _read1
+  File "C:\Program Files\Python314\Lib\zipfile\__init__.py", line 1097 in read
+  File "C:\Program Files\Python314\Lib\xml\etree\ElementTree.py", line 1248 in iterator
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py", line 156 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\worksheet\_read_only.py", line 85 in _cells_by_row
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 47 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00006f8c [ThreadPoolExecutor-0_1] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 45 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 153 in read_workbook
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 293 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00007a34 [ThreadPoolExecutor-0_0] (most recent call first):
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\workbook.py", line 45 in parse
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 153 in read_workbook
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 293 in read
+  File "c:\@Fabio\Python\FindIn\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 348 in load_workbook
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 40 in _ler_xlsx
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 94 in _buscar_em_arquivo
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 73 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 86 in run
+  File "C:\Program Files\Python314\Lib\concurrent\futures\thread.py", line 119 in _worker
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00004ac0 [Thread-7 (produzir_arquivos)] (most recent call first):
+  File "C:\Program Files\Python314\Lib\glob.py", line 556 in scandir
+  File "C:\Program Files\Python314\Lib\glob.py", line 506 in select_recursive_step
+  File "C:\Program Files\Python314\Lib\glob.py", line 501 in select_recursive
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 108 in produzir_arquivos
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x0000481c [Thread-6 (_executar_busca)] (most recent call first):
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 233 in buscar_em_pasta
+  File "C:\@Fabio\Python\FindIn\search_engine.py", line 160 in buscar_texto_paralelo
+  File "C:\@Fabio\Python\FindIn\search_form.py", line 292 in _executar_busca
+  File "C:\Program Files\Python314\Lib\threading.py", line 1024 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 1134 in __call__
+
+Thread 0x00005328 [pydevd.CheckAliveThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 326 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00002a64 [pydevd.CommandThread] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\threading.py", line 670 in wait
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\pydevd.py", line 280 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00006054 [pydevd.Reader] (most recent call first):
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 227 in _read_line
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 245 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00005494 [pydevd.Writer] (most recent call first):
+  File "C:\Program Files\Python314\Lib\threading.py", line 373 in wait
+  File "C:\Program Files\Python314\Lib\queue.py", line 210 in get
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_comm.py", line 390 in _on_run
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_daemon_thread.py", line 53 in run
+  File "C:\Program Files\Python314\Lib\threading.py", line 1082 in _bootstrap_inner
+  File "C:\Program Files\Python314\Lib\threading.py", line 1044 in _bootstrap
+
+Thread 0x00007fe0 (most recent call first):
+  File "C:\Program Files\Python314\Lib\tkinter\__init__.py", line 1613 in mainloop
+  File "C:\@Fabio\Python\FindIn/main.py", line 76 in main
+  File "C:\@Fabio\Python\FindIn/main.py", line 80 in <module>
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 118 in _run_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 127 in _run_module_code
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydevd_bundle\pydevd_runpy.py", line 310 in run_path
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 361 in run_file
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy/..\debugpy\server\cli.py", line 542 in main
+  File "c:\Users\ffabio\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\launcher/../..\debugpy\__main__.py", line 71 in <module>
+  File "C:\Program Files\Python314\Lib\runpy.py", line 88 in _run_code
+  File "C:\Program Files\Python314\Lib\runpy.py", line 198 in _run_module_as_main
+
+[2026-12-07 10:32:31] ATRASO NA INTERFACE: 1.87 segundos
+
+[2026-12-07 10:32:33] ATRASO NA INTERFACE: 2.07 segundos
+
+FIM DA BUSCA: 2026-12-07 10:32:33

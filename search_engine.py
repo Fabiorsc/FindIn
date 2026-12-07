@@ -3,104 +3,17 @@ import os
 from queue import Queue, Empty
 import re
 import time
-import warnings
 from pathlib import Path
 from threading import Thread, Lock
 from concurrent.futures import ThreadPoolExecutor
+import multiprocessing
 
-import docx
-import openpyxl
-from pypdf import PdfReader
-
-# Silencia avisos do openpyxl
-warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
-
-NUM_THREADS = (os.cpu_count() or 1) * 2
+from search_file import _buscar_em_arquivo#, _executar_xlsx_processo
+from search_management import gerenciar_busca
 
 
-def _ler_texto_plano(caminho, cancel_event=None):
-    with open(caminho, "r", encoding="utf-8", errors="ignore") as f:
-        for num, linha in enumerate(f, start=1):
-            if cancel_event and cancel_event.is_set():
-                break
-            if linha.strip():
-                yield num, linha.strip()
-
-
-def _ler_docx(caminho, cancel_event=None):
-    doc = docx.Document(caminho)
-    for num, p in enumerate(doc.paragraphs, start=1):
-        if cancel_event and cancel_event.is_set():
-            break
-        if p.text.strip():
-            yield num, p.text.strip()
-
-
-def _ler_xlsx(caminho, cancel_event=None):
-    wb = openpyxl.load_workbook(caminho, data_only=True, read_only=True)
-    num_linha = 1
-    try:
-        for sheet_name in wb.sheetnames:
-            if cancel_event and cancel_event.is_set():
-                break
-            ws = wb[sheet_name]
-            for row in ws.iter_rows(values_only=True):
-                if cancel_event and cancel_event.is_set():
-                    break
-                conteudo_celulas = [str(celula).strip() for celula in row if celula is not None and str(celula).strip()]
-                if conteudo_celulas:
-                    texto_linha = f"[{sheet_name}] " + " | ".join(conteudo_celulas)
-                    yield num_linha, texto_linha
-                    num_linha += 1
-    finally:
-        wb.close()
-
-
-def _ler_pdf(caminho, cancel_event=None):
-    reader = PdfReader(caminho)
-    for num_pagina, pagina in enumerate(reader.pages, start=1):
-        if cancel_event and cancel_event.is_set():
-            break
-        texto = pagina.extract_text()
-        if texto:
-            for linha in texto.split("\n"):
-                if cancel_event and cancel_event.is_set():
-                    break
-                if linha.strip():
-                    yield num_pagina, f"[Pág. {num_pagina}] {linha.strip()}"
-
-
-def _buscar_em_arquivo(caminho_arquivo, termo_busca, cancel_event=None):
-    """
-    Busca um texto dentro de alguns tipos de arquivos específicos. (docx, xlsx, pdf, texto)
-    """
-    resultados = []
-    ext = caminho_arquivo.suffix.lower()
-    try:
-        if cancel_event and cancel_event.is_set():
-            return resultados
-        if caminho_arquivo.stat().st_size > 30 * 1024 * 1024:
-            return resultados
-
-        if ext == ".docx":
-            linhas = _ler_docx(caminho_arquivo, cancel_event)
-        elif ext == ".xlsx":
-            linhas = _ler_xlsx(caminho_arquivo, cancel_event)
-        elif ext == ".pdf":
-            linhas = _ler_pdf(caminho_arquivo, cancel_event)
-        else:
-            linhas = _ler_texto_plano(caminho_arquivo, cancel_event)
-
-        for num_linha, linha in linhas:
-            if cancel_event and cancel_event.is_set():
-                break
-            if re.search(re.escape(termo_busca), linha, re.IGNORECASE):
-                resultados.append({"arquivo": str(caminho_arquivo), "linha": num_linha, "conteudo": linha})
-
-    except Exception:
-        pass
-
-    return resultados
+NUM_THREADS = (os.cpu_count() or 1) #* 2
+NUM_PROCESSOS_XLSX = 5
 
 
 def produzir_arquivos(caminho, padrao, fila_arquivos, fim_descoberta, contador_lidos, lock_lidos, callback_progresso=None, cancel_event=None):
@@ -119,9 +32,21 @@ def produzir_arquivos(caminho, padrao, fila_arquivos, fim_descoberta, contador_l
         fila_arquivos.put(fim_descoberta)
 
 
-def enviar_arquivos(limite, fila_arquivos, fim_descoberta, executor, futures, termo_busca, cancel_event=None):
+def _iniciar_processo_xlsx(arquivo, termo_busca, processos, contexto, cancel_event):
+    conexao_leitura, conexao_escrita = contexto.Pipe(duplex=False)
+    processo = contexto.Process(target=_executar_xlsx_processo, args=(conexao_escrita, str(arquivo), termo_busca, cancel_event), daemon=True)
+    processo.start()
+    conexao_escrita.close()
+    processos[processo] = (arquivo, conexao_leitura)
+
+
+def enviar_arquivos(limite, fila_arquivos, fim_descoberta, executor, futures, processos, arquivos_xlsx_pendentes, termo_busca, contexto, cancel_event, cancel_event_processos):
     enviados = 0
-    descoberta_concluida = False
+
+    while arquivos_xlsx_pendentes and len(processos) < NUM_PROCESSOS_XLSX and enviados < limite and not (cancel_event and cancel_event.is_set()):
+        arquivo = arquivos_xlsx_pendentes.pop(0)
+        _iniciar_processo_xlsx(arquivo, termo_busca, processos, contexto, cancel_event_processos)
+        enviados += 1
 
     while enviados < limite and not (cancel_event and cancel_event.is_set()):
         try:
@@ -130,34 +55,36 @@ def enviar_arquivos(limite, fila_arquivos, fim_descoberta, executor, futures, te
             break
 
         if arquivo is fim_descoberta:
-            descoberta_concluida = True
-            break
+            return enviados, True
 
-        future = executor.submit(_buscar_em_arquivo, arquivo, termo_busca, cancel_event)
-        futures[future] = arquivo
-        enviados += 1
+        if arquivo.suffix.lower() == ".xlsx":
+            if len(processos) < NUM_PROCESSOS_XLSX:
+                _iniciar_processo_xlsx(arquivo, termo_busca, processos, contexto, cancel_event_processos)
+                enviados += 1
+            else:
+                arquivos_xlsx_pendentes.append(arquivo)
+        else:
+            future = executor.submit(_buscar_em_arquivo, arquivo, termo_busca, cancel_event)
+            futures[future] = arquivo
+            enviados += 1
 
-    return enviados, descoberta_concluida
+    return enviados, False
 
 
-# def atualizar_progresso(callback_progresso, processados, contador_lidos, lock_lidos, ultimo_progresso):
-#     if callback_progresso:
-#         with lock_lidos:
-#             lidos = contador_lidos[0]
-#         progresso_atual = (processados, lidos)
-#         if progresso_atual != ultimo_progresso:
-#             callback_progresso(processados, lidos)
-#             ultimo_progresso = progresso_atual
-#     return ultimo_progresso
+# def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_progresso=None, cancel_event=None):
+#     caminho = Path(caminho_alvo)
+#     if not caminho.exists():
+#         return [], False
+#     if caminho.is_file():
+#         return buscar_em_arquivo(caminho, termo_busca, callback_progresso, cancel_event)
+#     return buscar_em_pasta(caminho, termo_busca, extensao, callback_progresso, cancel_event)
 
+
+from search_management import gerenciar_busca
 
 def buscar_texto_paralelo(caminho_alvo, termo_busca, extensao="*", callback_progresso=None, cancel_event=None):
-    caminho = Path(caminho_alvo)
-    if not caminho.exists():
-        return [], False
-    if caminho.is_file():
-        return buscar_em_arquivo(caminho, termo_busca, callback_progresso, cancel_event)
-    return buscar_em_pasta(caminho, termo_busca, extensao, callback_progresso, cancel_event)
+    return gerenciar_busca(caminho_alvo, termo_busca, extensao, callback_progresso, cancel_event)
+
 
 
 def buscar_em_arquivo(caminho, termo_busca, callback_progresso=None, cancel_event=None):
@@ -167,6 +94,7 @@ def buscar_em_arquivo(caminho, termo_busca, callback_progresso=None, cancel_even
     if callback_progresso:
         callback_progresso("processados", 1)
     return resultados, bool(cancel_event and cancel_event.is_set())
+
 
 def buscar_em_pasta(caminho, termo_busca, extensao="*", callback_progresso=None, cancel_event=None):
     padrao = f"*.{extensao}" if extensao != "*" else "*"
@@ -181,27 +109,35 @@ def buscar_em_pasta(caminho, termo_busca, extensao="*", callback_progresso=None,
 
     todos_resultados = []
     futures = {}
+    processos = {}
+    arquivos_xlsx_pendentes = []
     processados = 0
     enviados_inicialmente = 0
     carga_inicial = NUM_THREADS * 2
     executor = ThreadPoolExecutor(max_workers=NUM_THREADS)
+    contexto = multiprocessing.get_context("spawn")
+    cancel_event_processos = contexto.Event()
 
     try:
         while True:
             if cancel_event and cancel_event.is_set():
+                cancel_event_processos.set()
                 for future in futures:
                     future.cancel()
                 break
 
             if not descoberta_concluida:
                 if enviados_inicialmente < carga_inicial:
-                    enviados, descoberta_concluida = enviar_arquivos(carga_inicial - enviados_inicialmente, fila_arquivos, fim_descoberta, executor, futures, termo_busca, cancel_event)
+                    enviados, descoberta_concluida = enviar_arquivos(carga_inicial - enviados_inicialmente, fila_arquivos, fim_descoberta, executor, futures, processos, arquivos_xlsx_pendentes, termo_busca, contexto, cancel_event, cancel_event_processos)
                     enviados_inicialmente += enviados
                 else:
                     aguardando = sum(1 for future in futures if not future.done() and not future.running())
                     vagas = max(0, NUM_THREADS - aguardando)
                     if vagas:
-                        enviados, descoberta_concluida = enviar_arquivos(vagas, fila_arquivos, fim_descoberta, executor, futures, termo_busca, cancel_event)
+                        enviados, descoberta_concluida = enviar_arquivos(vagas, fila_arquivos, fim_descoberta, executor, futures, processos, arquivos_xlsx_pendentes, termo_busca, contexto, cancel_event, cancel_event_processos)
+
+            elif arquivos_xlsx_pendentes and len(processos) < NUM_PROCESSOS_XLSX:
+                enviar_arquivos(NUM_PROCESSOS_XLSX - len(processos), fila_arquivos, fim_descoberta, executor, futures, processos, arquivos_xlsx_pendentes, termo_busca, contexto, cancel_event, cancel_event_processos)
 
             concluidos = [future for future in futures if future.done()]
 
@@ -220,20 +156,57 @@ def buscar_em_pasta(caminho, termo_busca, extensao="*", callback_progresso=None,
 
                 processados += 1
 
+            processos_concluidos = [processo for processo in processos if not processo.is_alive()]
+
+            for processo in processos_concluidos:
+                arquivo, conexao = processos.pop(processo)
+                processo.join()
+
+                try:
+                    res = conexao.recv() if conexao.poll() else []
+                except (EOFError, OSError):
+                    res = []
+
+                conexao.close()
+
+                if isinstance(res, dict) and "erro" in res:
+                    print(f"Erro no processo XLSX ({arquivo}): {res['erro']}")
+                    res = []
+
+                if re.search(re.escape(termo_busca), arquivo.name, re.IGNORECASE):
+                    todos_resultados.append({"arquivo": str(arquivo), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
+
+                if res:
+                    todos_resultados.extend(res)
+
+                processados += 1
+
             if callback_progresso:
                 callback_progresso("processados", processados)
 
             if cancel_event and cancel_event.is_set():
                 break
 
-            if descoberta_concluida and not futures:
+            if descoberta_concluida and not futures and not processos and not arquivos_xlsx_pendentes:
                 break
 
-            if not concluidos:
+            if not concluidos and not processos_concluidos:
                 time.sleep(0.005)
 
     finally:
+        if cancel_event and cancel_event.is_set():
+            cancel_event_processos.set()
+
         executor.shutdown(wait=not bool(cancel_event and cancel_event.is_set()), cancel_futures=True)
+
+        for processo, (_, conexao) in list(processos.items()):
+            if processo.is_alive():
+                processo.join(timeout=1)
+            if processo.is_alive():
+                processo.terminate()
+                processo.join()
+            conexao.close()
+
         if produtor.is_alive():
             produtor.join(timeout=0.2 if cancel_event and cancel_event.is_set() else None)
 

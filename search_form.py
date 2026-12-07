@@ -9,7 +9,8 @@ import time
 
 import history_manager
 import search_engine
-from treeview_widget import Treeview
+import search_form_ui
+
 
 class SearchForm(ttk.Frame):
     def __init__(self, parent):
@@ -21,102 +22,14 @@ class SearchForm(ttk.Frame):
         self.timer_id = None
 
         self.pack(fill="both", expand=True)
-        self._criar_widgets()
+        search_form_ui.build_ui(self)
+
         self.progresso_lidos = 0
         self.progresso_processados = 0
 
-    def _criar_widgets(self):
-        # --- Painel Superior: Inputs ---
-        frame_inputs = ttk.Frame(self)
-        frame_inputs.pack(fill="x", pady=(0, 5))
-
-        ttk.Label(frame_inputs, text="Local:").grid(row=0, column=0, sticky="w", pady=3)
-        self.combo_pasta = ttk.Combobox(frame_inputs, values=self.historico.get("pastas", []), width=55)
-        self.combo_pasta.grid(row=0, column=1, padx=5, pady=3, sticky="we")
-
-        self.btn_procurar = ttk.Button(frame_inputs, text="Procurar...", command=self._selecionar_local)
-        self.btn_procurar.grid(row=0, column=2, padx=2)
-
-        ttk.Label(frame_inputs, text="Texto:").grid(row=1, column=0, sticky="w", pady=3)
-        self.combo_termo = ttk.Combobox(frame_inputs, values=self.historico.get("termos", []), width=55)
-        self.combo_termo.grid(row=1, column=1, padx=5, pady=3, sticky="we")
-
-        self.btn_buscar = ttk.Button(frame_inputs, text="Buscar", command=self._iniciar_busca)
-        self.btn_buscar.grid(row=1, column=2, padx=2)
-
-        frame_inputs.columnconfigure(1, weight=1)
-
-        # --- Painel do Meio: Status + Contadores + Cancelar ---
-        frame_progresso = ttk.Frame(self)
-        frame_progresso.pack(fill="x", pady=(2, 5))
-
-        self.progress_bar = ttk.Progressbar(frame_progresso, orient="horizontal", mode="determinate", maximum=100, value=0)
-        self.progress_bar.pack(fill="x", pady=(0, 5))
-
-        frame_status_linha = ttk.Frame(frame_progresso)
-        frame_status_linha.pack(fill="x", side="top")
-
-        self.lbl_status = ttk.Label(frame_status_linha, text="Pronto | Passe o mouse sobre a linha para ver o caminho completo", foreground="#555555")
-        self.lbl_status.pack(side="left", anchor="w")
-
-        frame_contadores = ttk.Frame(frame_progresso)
-        frame_contadores.pack(fill="x", side="top")
-
-        self.lbl_processados = ttk.Label(frame_contadores, text="Processados: 0", foreground="#000000")
-        self.lbl_processados.pack(side="left", anchor="w", padx=(0, 15))
-
-        self.lbl_lidos = ttk.Label(frame_contadores, text="Lidos: 0", foreground="#000000")
-        self.lbl_lidos.pack(side="left", anchor="w")
-
-        self.lbl_cancelar = ttk.Label(frame_status_linha, text="Cancelar", foreground="#cc0000", cursor="hand2", font=("TkDefaultFont", 9, "underline"))
-        self.lbl_cancelar.bind("<Button-1>", self._solicitar_cancelamento)
-        self.lbl_cancelar.pack_forget()
-
-        # --- Rodapé: Informações do sistema ---
-        frame_rodape = ttk.Frame(self, padding=(6, 2))
-        frame_rodape.pack(side="bottom", fill="x", pady=(5, 0))
-        frame_rodape.columnconfigure(0, weight=1)
-        frame_rodape.columnconfigure(1, weight=1)
-        frame_rodape.columnconfigure(2, weight=1)
-
-        self.lbl_processados_rodape = ttk.Label(frame_rodape, text="Processados: 0", foreground="#777777")
-        self.lbl_processados_rodape.grid(row=0, column=0, sticky="w")
-
-        self.lbl_tempo = ttk.Label(frame_rodape, text="Tempo: 00:00:00", foreground="#777777")
-        self.lbl_tempo.grid(row=0, column=1)
-
-        self.lbl_search_core = ttk.Label(frame_rodape, text=f"search core: {search_engine.NUM_THREADS}", foreground="#777777")
-        self.lbl_search_core.grid(row=0, column=2, sticky="e")
-
-        # --- Painel Inferior: Tabela de Resultados ---
-        frame_tabela = ttk.Frame(self)
-        frame_tabela.pack(fill="both", expand=True)
-
-        colunas = ("arquivo", "linha", "conteudo", "caminho_full")
-        self.tabela = Treeview(frame_tabela, columns=colunas, show="headings", selectmode="browse")
-
-        self.tabela.heading("arquivo", text="Arquivo")
-        self.tabela.heading("linha", text="Linha")
-        self.tabela.heading("conteudo", text="Trecho Encontrado")
-        self.tabela.heading("caminho_full", text="")
-
-        self.tabela.column("arquivo", width=180, minwidth=120, anchor="w")
-        self.tabela.column("linha", width=70, minwidth=50, anchor="center")
-        self.tabela.column("conteudo", width=550, minwidth=200, anchor="w")
-        self.tabela.column("caminho_full", width=0, stretch=False)
-
-        scrollbar_y = ttk.Scrollbar(frame_tabela, orient="vertical", command=self.tabela.yview)
-        scrollbar_x = ttk.Scrollbar(frame_tabela, orient="horizontal", command=self.tabela.xview)
-        self.tabela.configure(yscrollcommand=scrollbar_y.set, xscrollcommand=scrollbar_x.set)
-
-        self.tabela.grid(row=0, column=0, sticky="nsew")
-        scrollbar_y.grid(row=0, column=1, sticky="ns")
-        scrollbar_x.grid(row=1, column=0, sticky="ew")
-
-        frame_tabela.rowconfigure(0, weight=1)
-        frame_tabela.columnconfigure(0, weight=1)
-
-        self.tabela.bind("<Double-1>", self._abrir_arquivo_selecionado)
+        self._progresso_lock = threading.Lock()
+        self._progresso_pendente = {}
+        self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
 
     def _selecionar_local(self):
         menu = tk.Menu(self, tearoff=0)
@@ -201,6 +114,9 @@ class SearchForm(ttk.Frame):
         cancel_event = threading.Event()
         self.cancel_event = cancel_event
 
+        with self._progresso_lock:
+            self._progresso_pendente.clear()
+
         self.progresso_lidos = 0
         self.progresso_processados = 0
 
@@ -234,12 +150,15 @@ class SearchForm(ttk.Frame):
 
     def _executar_busca(self, local, termo, cancel_event):
         def callback(tipo, valor):
-            self.parent.after(0, self._atualizar_progresso_gui, tipo, valor, cancel_event)
+            with self._progresso_lock:
+                self._progresso_pendente[tipo] = valor
 
         resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
             local, termo, callback_progresso=callback, cancel_event=cancel_event
         )
-        self.parent.after(0, self._exibir_resultados, resultados, foi_cancelado, cancel_event)
+
+        with self._progresso_lock:
+            self._progresso_pendente["finalizacao"] = (resultados, foi_cancelado, cancel_event)
 
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
         self.progress_bar.stop()
@@ -297,3 +216,19 @@ class SearchForm(ttk.Frame):
                         subprocess.call(["xdg-open", caminho_arquivo])
                 except Exception as e:
                     messagebox.showerror("Erro", f"Não foi possível abrir o arquivo:\n{e}")
+
+    def _monitorar_atualizacoes(self):
+        self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
+
+        with self._progresso_lock:
+            atualizacoes = self._progresso_pendente.copy()
+            self._progresso_pendente.clear()
+
+        finalizacao = atualizacoes.pop("finalizacao", None)
+
+        for tipo, valor in atualizacoes.items():
+            self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
+
+        if finalizacao is not None:
+            resultados, foi_cancelado, cancel_event = finalizacao
+            self._exibir_resultados(resultados, foi_cancelado, cancel_event)
