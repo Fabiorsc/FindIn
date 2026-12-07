@@ -1,9 +1,11 @@
+
 import os
 import sys
 import subprocess
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import threading
+import time
 
 import history_manager
 import search_engine
@@ -15,67 +17,67 @@ class SearchForm(ttk.Frame):
         self.parent = parent
         self.historico = history_manager.carregar_historico()
         self.cancel_event = threading.Event()
+        self.inicio_busca = None
+        self.timer_id = None
 
         self.pack(fill="both", expand=True)
         self._criar_widgets()
+        self.progresso_lidos = 0
+        self.progresso_processados = 0
 
     def _criar_widgets(self):
         # --- Painel Superior: Inputs ---
         frame_inputs = ttk.Frame(self)
         frame_inputs.pack(fill="x", pady=(0, 5))
 
-        # Seleção de Local (Pasta ou Arquivo)
         ttk.Label(frame_inputs, text="Local:").grid(row=0, column=0, sticky="w", pady=3)
         self.combo_pasta = ttk.Combobox(frame_inputs, values=self.historico.get("pastas", []), width=55)
         self.combo_pasta.grid(row=0, column=1, padx=5, pady=3, sticky="we")
-        
+
         self.btn_procurar = ttk.Button(frame_inputs, text="Procurar...", command=self._selecionar_local)
         self.btn_procurar.grid(row=0, column=2, padx=2)
 
-        # Termo de Busca
         ttk.Label(frame_inputs, text="Texto:").grid(row=1, column=0, sticky="w", pady=3)
         self.combo_termo = ttk.Combobox(frame_inputs, values=self.historico.get("termos", []), width=55)
         self.combo_termo.grid(row=1, column=1, padx=5, pady=3, sticky="we")
 
-        # Botão Buscar
         self.btn_buscar = ttk.Button(frame_inputs, text="Buscar", command=self._iniciar_busca)
         self.btn_buscar.grid(row=1, column=2, padx=2)
 
         frame_inputs.columnconfigure(1, weight=1)
 
-        # --- Painel do Meio: Progresso + Status + Cancelar ---
+        # --- Painel do Meio: Status + Contadores + Cancelar ---
         frame_progresso = ttk.Frame(self)
         frame_progresso.pack(fill="x", pady=(2, 5))
 
-        # Barra de Progresso
-        self.progress_bar = ttk.Progressbar(frame_progresso, orient="horizontal", mode="determinate")
-        self.progress_bar.pack(fill="x", side="top", pady=(0, 2))
+        self.progress_bar = ttk.Progressbar(frame_progresso, orient="horizontal", mode="determinate", maximum=100, value=0)
+        self.progress_bar.pack(fill="x", pady=(0, 5))
 
-        # Linha de Status
         frame_status_linha = ttk.Frame(frame_progresso)
         frame_status_linha.pack(fill="x", side="top")
 
-        self.lbl_status = ttk.Label(
-            frame_status_linha, 
-            text="Pronto | Passe o mouse sobre a linha para ver o caminho completo", 
-            foreground="#555555"
-        )
+        self.lbl_status = ttk.Label(frame_status_linha, text="Pronto | Passe o mouse sobre a linha para ver o caminho completo", foreground="#555555")
         self.lbl_status.pack(side="left", anchor="w")
 
-        # Botão / Link de Cancelar
-        self.lbl_cancelar = ttk.Label(
-            frame_status_linha, 
-            text="Cancelar", 
-            foreground="#cc0000", 
-            cursor="hand2", 
-            font=("TkDefaultFont", 9, "underline")
-        )
+        frame_contadores = ttk.Frame(frame_progresso)
+        frame_contadores.pack(fill="x", side="top")
+
+        self.lbl_processados = ttk.Label(frame_contadores, text="Processados: 0", foreground="#000000")
+        self.lbl_processados.pack(side="left", anchor="w", padx=(0, 15))
+
+        self.lbl_lidos = ttk.Label(frame_contadores, text="Lidos: 0", foreground="#000000")
+        self.lbl_lidos.pack(side="left", anchor="w")
+
+        self.lbl_cancelar = ttk.Label(frame_status_linha, text="Cancelar", foreground="#cc0000", cursor="hand2", font=("TkDefaultFont", 9, "underline"))
         self.lbl_cancelar.bind("<Button-1>", self._solicitar_cancelamento)
         self.lbl_cancelar.pack_forget()
 
         # --- Rodapé: Informações do sistema ---
         frame_rodape = ttk.Frame(self, padding=(6, 2))
         frame_rodape.pack(side="bottom", fill="x", pady=(5, 0))
+
+        self.lbl_resumo = ttk.Label(frame_rodape, text="Processados: 0 | Tempo: 00:00:00", foreground="#777777")
+        self.lbl_resumo.pack(side="right", anchor="e", padx=(0, 15))
 
         self.lbl_search_core = ttk.Label(frame_rodape, text=f"search core: {search_engine.NUM_THREADS}", foreground="#777777")
         self.lbl_search_core.pack(side="right", anchor="e")
@@ -110,7 +112,6 @@ class SearchForm(ttk.Frame):
 
         self.tabela.bind("<Double-1>", self._abrir_arquivo_selecionado)
 
-
     def _selecionar_local(self):
         menu = tk.Menu(self, tearoff=0)
         menu.add_command(label="Procurar em arquivo", command=self._selecionar_arquivo)
@@ -139,17 +140,38 @@ class SearchForm(ttk.Frame):
         if caminho:
             self.combo_pasta.set(caminho)
 
-
     def _definir_estado_interface(self, bloqueado: bool):
-        """Bloqueia ou libera todos os controles da tela."""
         estado = "disabled" if bloqueado else "normal"
         self.btn_buscar.config(state=estado)
         self.btn_procurar.config(state=estado)
         self.combo_pasta.config(state=estado)
         self.combo_termo.config(state=estado)
 
+    def _formatar_tempo(self, segundos):
+        segundos = int(segundos)
+        horas, resto = divmod(segundos, 3600)
+        minutos, segundos = divmod(resto, 60)
+        return f"{horas:02d}:{minutos:02d}:{segundos:02d}"
+
+    def _atualizar_cronometro(self):
+        if self.inicio_busca is None:
+            return
+
+        tempo_decorrido = time.perf_counter() - self.inicio_busca
+        self.lbl_resumo.config(text=f"Processados: {self.progresso_processados} | Tempo: {self._formatar_tempo(tempo_decorrido)}")
+        self.timer_id = self.after(1000, self._atualizar_cronometro)
+
+    def _finalizar_cronometro(self):
+        if self.timer_id is not None:
+            self.after_cancel(self.timer_id)
+            self.timer_id = None
+
+        if self.inicio_busca is not None:
+            tempo_decorrido = time.perf_counter() - self.inicio_busca
+            self.lbl_resumo.config(text=f"Processados: {self.progresso_processados} | Tempo: {self._formatar_tempo(tempo_decorrido)}")
+            self.inicio_busca = None
+
     def _solicitar_cancelamento(self, event=None):
-        """Ativado IMEDIATAMENTE ao clicar no link Cancelar."""
         self.cancel_event.set()
         self.lbl_cancelar.pack_forget()
         self.lbl_status.config(text="Cancelando...", foreground="#cc0000")
@@ -171,32 +193,50 @@ class SearchForm(ttk.Frame):
         cancel_event = threading.Event()
         self.cancel_event = cancel_event
 
-        self.progress_bar["value"] = 0
+        self.progresso_lidos = 0
+        self.progresso_processados = 0
+
+        self.progress_bar.stop()
+        self.progress_bar.configure(mode="indeterminate")
+        self.progress_bar.start(10)
+
         self.lbl_status.config(text="Iniciando busca...", foreground="#000000")
+        self.lbl_processados.config(text="Processados: 0")
+        self.lbl_lidos.config(text="Lidos: 0")
         self.lbl_cancelar.pack(side="right", anchor="e")
+
+        self.inicio_busca = time.perf_counter()
+        self.lbl_resumo.config(text="Processados: 0 | Tempo: 00:00:00")
+        self._atualizar_cronometro()
 
         threading.Thread(target=self._executar_busca, args=(local, termo, cancel_event), daemon=True).start()
 
-
-    def _atualizar_progresso_gui(self, processados, lidos, cancel_event):
+    def _atualizar_progresso_gui(self, tipo, valor, cancel_event):
         if cancel_event.is_set():
             return
 
-        self.lbl_status.config(text=f"Processados: {processados} / Lidos: {lidos}", foreground="#000000")
-            
-        
+        if tipo == "lidos":
+            self.progresso_lidos = valor
+            self.lbl_lidos.config(text=f"Lidos: {valor}")
+        elif tipo == "processados":
+            self.progresso_processados = valor
+            self.lbl_processados.config(text=f"Processados: {valor}")
+            self.lbl_resumo.config(text=f"Processados: {valor} | Tempo: {self._formatar_tempo(time.perf_counter() - self.inicio_busca)}")
+
     def _executar_busca(self, local, termo, cancel_event):
-        def callback(proc, tot):
-            self.parent.after(0, self._atualizar_progresso_gui, proc, tot, cancel_event)
+        def callback(tipo, valor):
+            self.parent.after(0, self._atualizar_progresso_gui, tipo, valor, cancel_event)
 
         resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
             local, termo, callback_progresso=callback, cancel_event=cancel_event
         )
         self.parent.after(0, self._exibir_resultados, resultados, foi_cancelado, cancel_event)
 
-
-    
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
+        self.progress_bar.stop()
+        self.progress_bar.configure(mode="determinate", value=0)
+        self._finalizar_cronometro()
+
         if foi_cancelado or cancel_event.is_set():
             messagebox.showinfo("FindIn", "Busca cancelada pelo usuário!")
 
@@ -220,17 +260,14 @@ class SearchForm(ttk.Frame):
         self._definir_estado_interface(bloqueado=False)
 
         if not resultados:
-            self.progress_bar["value"] = 100
             self.lbl_status.config(text="Busca concluída. Nenhum resultado encontrado.", foreground="#cc0000")
         else:
-            self.progress_bar["value"] = 100
             for item in resultados:
                 nome_arquivo = os.path.basename(item["arquivo"])
                 caminho_completo = item["arquivo"]
                 self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo))
 
             self.lbl_status.config(text=f"Busca concluída! {len(resultados)} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
-
 
     def _abrir_arquivo_selecionado(self, event):
         item_selecionado = self.tabela.selection()
