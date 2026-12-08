@@ -20,14 +20,51 @@ TEMPO_LIMITE_CANCELAMENTO = 1
 
 
 def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno):
+    caminho_original = str(Path(arquivo).resolve())
+
     try:
         retorno = search_content(arquivo, termo_busca, cancel_event)
+        avisos_validacao = []
 
-        if not isinstance(retorno, dict) or "arquivo" not in retorno or "resultados" not in retorno:
-            raise TypeError("A função de pesquisa retornou um resultado inválido.")
+        if not isinstance(retorno, dict):
+            retorno = {}
+            avisos_validacao.append("A função de pesquisa retornou uma estrutura inválida.")
+
+        arquivo_retorno = retorno.get("arquivo")
+        if not isinstance(arquivo_retorno, str) or not arquivo_retorno.strip() or str(Path(arquivo_retorno).resolve()) != caminho_original:
+            avisos_validacao.append("A identificação do arquivo retornada pela função de pesquisa era inválida ou divergente. Foi utilizado o caminho original da tarefa.")
+
+        resultados = retorno.get("resultados")
+        if not isinstance(resultados, list):
+            resultados = []
+            avisos_validacao.append("O campo de resultados não contém uma lista válida.")
+        else:
+            resultados_validos = []
+            for item in resultados:
+                if not isinstance(item, dict) or not isinstance(item.get("linha"), (int, str)) or not isinstance(item.get("conteudo"), str):
+                    avisos_validacao.append("Um resultado individual apresentou estrutura inválida e foi descartado.")
+                    continue
+                item_validado = item.copy()
+                item_validado["arquivo"] = caminho_original
+                resultados_validos.append(item_validado)
+            resultados = resultados_validos
+
+        erro_retorno = retorno.get("erro")
+        if erro_retorno is not None and not isinstance(erro_retorno, str):
+            erro_retorno = None
+            avisos_validacao.append("O campo de erro retornado apresentou um valor inválido e foi ignorado.")
+
+        tipo_erro = retorno.get("tipo_erro")
+        if tipo_erro is not None and not isinstance(tipo_erro, str):
+            tipo_erro = None
+            avisos_validacao.append("O tipo de erro retornado apresentou um valor inválido e foi ignorado.")
+
+        retorno = {"arquivo": caminho_original, "resultados": resultados, "erro": erro_retorno, "avisos_validacao": avisos_validacao}
+        if tipo_erro:
+            retorno["tipo_erro"] = tipo_erro
 
     except BaseException as erro:
-        retorno = {"arquivo": str(Path(arquivo).resolve()), "resultados": [], "erro": f"{type(erro).__name__}: {erro}", "tipo_erro": "execucao"}
+        retorno = {"arquivo": caminho_original, "resultados": [], "erro": f"{type(erro).__name__}: {erro}", "tipo_erro": "execucao", "avisos_validacao": []}
 
     if cancel_event.is_set():
         return
@@ -141,6 +178,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
         if retorno.get("erro"):
             registrar_erro_tarefa(arquivo, retorno["erro"], retorno.get("tipo_erro", "leitura"))
+
+        for aviso in retorno.get("avisos_validacao", []):
+            resultados.append({"arquivo": arquivo, "linha": "Aviso de validação", "conteudo": aviso, "aviso_validacao": True})
 
         if re.search(re.escape(termo_busca), Path(arquivo).name, re.IGNORECASE):
             resultados.append({"arquivo": arquivo, "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
