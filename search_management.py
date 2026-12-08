@@ -117,6 +117,18 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         if callback_progresso:
             callback_progresso("processados", processados)
 
+    def tratar_mensagem_retorno(mensagem):
+        retornos_pendentes.pop(mensagem["id"], None)
+        registrar_retorno(mensagem["retorno"])
+
+    def drenar_fila_retorno():
+        while True:
+            try:
+                mensagem = fila_retorno.get_nowait()
+            except queue.Empty:
+                break
+            tratar_mensagem_retorno(mensagem)
+
     try:
         while not fim_lista or tarefas_ativas or arquivos_processos_pendentes or retornos_pendentes:
             if evento_cancelamento.is_set():
@@ -161,9 +173,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
             try:
                 mensagem = fila_retorno.get(timeout=0.05)
-                id_tarefa = mensagem["id"]
-                retornos_pendentes.pop(id_tarefa, None)
-                registrar_retorno(mensagem["retorno"])
+                tratar_mensagem_retorno(mensagem)
 
             except queue.Empty:
                 pass
@@ -183,9 +193,11 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                         executor.join()
                         tarefas_ativas.pop(id_tarefa, None)
 
-            if cancelamento_inicio is not None and not tarefas_ativas:
+            if (cancelamento_inicio is not None or fim_lista) and not tarefas_ativas and not arquivos_processos_pendentes:
+                drenar_fila_retorno()
                 for id_tarefa, pendente in list(retornos_pendentes.items()):
-                    registrar_retorno({"arquivo": pendente["arquivo"], "resultados": [], "erro": "Busca cancelada antes do recebimento do retorno da tarefa."})
+                    erro = "Busca cancelada antes do recebimento do retorno da tarefa." if evento_cancelamento.is_set() else "Executor encerrou sem enviar o retorno da tarefa."
+                    registrar_retorno({"arquivo": pendente["arquivo"], "resultados": [], "erro": erro})
                     retornos_pendentes.pop(id_tarefa, None)
                 break
 
