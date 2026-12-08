@@ -356,6 +356,12 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             tarefa["cancel_event"].set()
 
     finally:
+        if evento_cancelamento.is_set():
+            try:
+                next(arquivos)
+            except StopIteration:
+                pass
+
         if tarefas_ativas:
             evento_cancelamento.set()
             for tarefa in tarefas_ativas.values():
