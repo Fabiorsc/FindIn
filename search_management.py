@@ -48,7 +48,7 @@ def _listar_arquivos(caminho, extensao, cancel_event, callback_progresso, erros)
     total_lidos = 0
 
     def registrar_erro(erro):
-        erros.append({"arquivo": str(erro.filename or caminho), "erro": f"{type(erro).__name__}: {erro}"})
+        erros.append({"arquivo": str(erro.filename or caminho), "erro": f"{type(erro).__name__}: {erro}", "tipo_erro": "enumeracao"})
 
     if caminho.is_file():
         if not caminho.name.startswith("~$"):
@@ -335,4 +335,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                 erros.append({"arquivo": str(caminho), "erro": f"Falha ao encerrar o gerenciador da fila: {type(erro).__name__}: {erro}"})
 
     resultados.extend(resultados_erros_pendentes)
+
+    for erro in erros:
+        if erro.get("tipo_erro") == "enumeracao":
+            resultados.append({"arquivo": erro["arquivo"], "linha": "Erro na enumeração", "conteudo": f"Falha ao enumerar diretório: {erro['erro']}", "erro": True})
+
     return resultados, erros, evento_cancelamento.is_set()
