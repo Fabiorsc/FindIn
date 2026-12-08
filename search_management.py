@@ -27,7 +27,7 @@ def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno
             raise TypeError("A função de pesquisa retornou um resultado inválido.")
 
     except BaseException as erro:
-        retorno = {"arquivo": str(Path(arquivo).resolve()), "resultados": [], "erro": f"{type(erro).__name__}: {erro}"}
+        retorno = {"arquivo": str(Path(arquivo).resolve()), "resultados": [], "erro": f"{type(erro).__name__}: {erro}", "tipo_erro": "execucao"}
 
     if cancel_event.is_set():
         return
@@ -124,13 +124,18 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         tarefas_ativas[id_tarefa] = {"arquivo": caminho_arquivo, "tipo": tipo, "executor": executor, "cancel_event": evento}
         retornos_pendentes[id_tarefa] = {"arquivo": caminho_arquivo}
 
+    def registrar_erro_tarefa(arquivo, mensagem, tipo_erro="execucao"):
+        erros.append({"arquivo": arquivo, "erro": mensagem, "tipo_erro": tipo_erro})
+        descricao = "Erro de leitura" if tipo_erro == "leitura" else "Falha na execução da tarefa"
+        resultados.append({"arquivo": arquivo, "linha": "Erro", "conteudo": f"{descricao}: {mensagem}", "erro": True})
+
     def registrar_retorno(retorno):
         nonlocal processados
 
         arquivo = retorno["arquivo"]
 
         if retorno.get("erro"):
-            erros.append({"arquivo": arquivo, "erro": retorno["erro"]})
+            registrar_erro_tarefa(arquivo, retorno["erro"], retorno.get("tipo_erro", "leitura"))
 
         if re.search(re.escape(termo_busca), Path(arquivo).name, re.IGNORECASE):
             resultados.append({"arquivo": arquivo, "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
@@ -154,7 +159,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         retorno = mensagem.get("retorno")
 
         if not isinstance(retorno, dict) or "arquivo" not in retorno or "resultados" not in retorno:
-            retorno = {"arquivo": pendente["arquivo"], "resultados": [], "erro": "A tarefa enviou um retorno inválido."}
+            retorno = {"arquivo": pendente["arquivo"], "resultados": [], "erro": "A tarefa enviou um retorno inválido.", "tipo_erro": "execucao"}
 
         retornos_pendentes.pop(id_tarefa)
         registrar_retorno(retorno)
@@ -246,7 +251,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                         tarefas_ativas.pop(id_tarefa)
                         pendente = retornos_pendentes.pop(id_tarefa, None)
                         if pendente is not None:
-                            erros.append({"arquivo": pendente["arquivo"], "erro": "Thread abandonada após exceder o tempo limite de cancelamento. A execução foi sinalizada para não publicar retorno."})
+                            registrar_erro_tarefa(pendente["arquivo"], "Thread abandonada após exceder o tempo limite de cancelamento. A execução foi sinalizada para não publicar retorno.")
                             processados += 1
                             if callback_progresso:
                                 callback_progresso("processados", processados)
@@ -268,7 +273,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                     else:
                         erro = "Thread encerrada sem enviar o retorno da tarefa."
 
-                    erros.append({"arquivo": pendente["arquivo"], "erro": erro})
+                    registrar_erro_tarefa(pendente["arquivo"], erro)
                     processados += 1
 
                     if callback_progresso:
@@ -279,7 +284,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
                 for id_tarefa, pendente in list(retornos_pendentes.items()):
                     erro = "Busca cancelada antes do recebimento do retorno da tarefa." if evento_cancelamento.is_set() else "Executor encerrou sem enviar o retorno da tarefa."
-                    erros.append({"arquivo": pendente["arquivo"], "erro": erro})
+                    registrar_erro_tarefa(pendente["arquivo"], erro)
                     processados += 1
 
                     if callback_progresso:
@@ -315,7 +320,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                 erros.append({"arquivo": str(caminho), "erro": f"Falha ao receber retornos durante o encerramento: {type(erro).__name__}: {erro}"})
 
         for id_tarefa, pendente in list(retornos_pendentes.items()):
-            erros.append({"arquivo": pendente["arquivo"], "erro": "Tarefa encerrada sem que seu retorno fosse recebido."})
+            registrar_erro_tarefa(pendente["arquivo"], "Tarefa encerrada sem que seu retorno fosse recebido.")
             retornos_pendentes.pop(id_tarefa)
 
         if gerenciador_fila is not None:
