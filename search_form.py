@@ -22,6 +22,7 @@ class SearchForm(ttk.Frame):
 
         self.pack(fill="both", expand=True)
         search_form_ui.build_ui(self)
+        self.tabela.tag_configure("erro", foreground="#cc0000")
 
         self.progresso_lidos = 0
         self.progresso_processados = 0
@@ -166,6 +167,12 @@ class SearchForm(ttk.Frame):
             self._progresso_pendente["finalizacao"] = (resultados, erros, foi_cancelado, cancel_event, erro_gerenciamento)
 
 
+    def _inserir_resultado(self, item):
+        nome_arquivo = os.path.basename(item["arquivo"])
+        caminho_completo = item["arquivo"]
+        tag = "erro" if item.get("erro") else "aviso_binario" if item.get("aviso_binario") else ()
+        self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=(tag,) if tag else ())
+
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
         self.progress_bar.stop()
         self.progress_bar.configure(mode="determinate", value=0)
@@ -176,9 +183,7 @@ class SearchForm(ttk.Frame):
 
             if resultados:
                 for item in resultados:
-                    nome_arquivo = os.path.basename(item["arquivo"])
-                    caminho_completo = item["arquivo"]
-                    self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=("aviso_binario",) if item.get("aviso_binario") else ())
+                    self._inserir_resultado(item)
 
             self.lbl_cancelar.pack_forget()
             self._definir_estado_interface(bloqueado=False)
@@ -197,9 +202,7 @@ class SearchForm(ttk.Frame):
             self.lbl_status.config(text="Busca concluída. Nenhum resultado encontrado.", foreground="#cc0000")
         else:
             for item in resultados:
-                nome_arquivo = os.path.basename(item["arquivo"])
-                caminho_completo = item["arquivo"]
-                self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=("aviso_binario",) if item.get("aviso_binario") else ())
+                self._inserir_resultado(item)
 
             self.lbl_status.config(text=f"Busca concluída! {len(resultados)} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
 
