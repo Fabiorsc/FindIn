@@ -21,13 +21,12 @@ NUM_MAX_PROCESSOS = NUM_MAX_TAREFAS - NUM_VAGAS_RESERVADAS_THREADS
 def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno):
     try:
         retorno = search_content(arquivo, termo_busca, cancel_event)
+        if not isinstance(retorno, dict):
+            raise TypeError("A função de pesquisa não retornou um dicionário.")
     except BaseException as erro:
-        retorno = {"arquivo": str(Path(arquivo).resolve()), "resultados": [], "erro": f"{type(erro).__name__}: {erro}"}
+        retorno = {"arquivo": str(arquivo), "resultados": [], "erro": f"{type(erro).__name__}: {erro}"}
 
-    try:
-        fila_retorno.put({"id": id_tarefa, "retorno": retorno})
-    except Exception:
-        pass
+    fila_retorno.put({"id": id_tarefa, "retorno": retorno})
 
 
 def _tipo_execucao(arquivo):
@@ -73,6 +72,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     arquivos = iter(_listar_arquivos(caminho, extensao, evento_cancelamento, callback_progresso))
     arquivos_processos_pendentes = []
     tarefas_ativas = {}
+    retornos_pendentes = {}
     resultados = []
     erros = []
     proximo_id = 0
@@ -94,7 +94,8 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         else:
             executor = threading.Thread(target=_executar_tarefa, args=argumentos, daemon=True)
 
-        tarefas_ativas[id_tarefa] = {"arquivo": arquivo, "tipo": tipo, "executor": executor, "retorno_recebido": False, "fim": None}
+        tarefas_ativas[id_tarefa] = {"arquivo": arquivo, "tipo": tipo, "executor": executor}
+        retornos_pendentes[id_tarefa] = {"arquivo": str(arquivo.resolve())}
         executor.start()
 
     def registrar_retorno(retorno):
@@ -117,7 +118,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             callback_progresso("processados", processados)
 
     try:
-        while not fim_lista or tarefas_ativas or arquivos_processos_pendentes:
+        while not fim_lista or tarefas_ativas or arquivos_processos_pendentes or retornos_pendentes:
             if evento_cancelamento.is_set():
                 if cancelamento_inicio is None:
                     cancelamento_inicio = time.monotonic()
@@ -161,41 +162,17 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             try:
                 mensagem = fila_retorno.get(timeout=0.05)
                 id_tarefa = mensagem["id"]
-                tarefa = tarefas_ativas.get(id_tarefa)
-
-                if tarefa is not None:
-                    tarefa["retorno_recebido"] = True
-                    executor = tarefa["executor"]
-
-                    if tarefa["tipo"] == "process":
-                        executor.join()
-
-                    registrar_retorno(mensagem["retorno"])
-                    tarefas_ativas.pop(id_tarefa, None)
+                retornos_pendentes.pop(id_tarefa, None)
+                registrar_retorno(mensagem["retorno"])
 
             except queue.Empty:
                 pass
 
-            agora = time.monotonic()
-            tarefas_encerradas = []
-
-            for id_tarefa, tarefa in tarefas_ativas.items():
+            for id_tarefa, tarefa in list(tarefas_ativas.items()):
                 executor = tarefa["executor"]
-
                 if not executor.is_alive():
-                    if tarefa["fim"] is None:
-                        tarefa["fim"] = agora
-                    elif agora - tarefa["fim"] >= 0.5:
-                        if tarefa["tipo"] == "process":
-                            executor.join()
-                        tarefas_encerradas.append(id_tarefa)
-
-            for id_tarefa in tarefas_encerradas:
-                tarefa = tarefas_ativas.pop(id_tarefa)
-
-                if not evento_cancelamento.is_set():
-                    erro = f"Processo encerrado sem retornar resultado. Código de saída: {tarefa['executor'].exitcode}" if tarefa["tipo"] == "process" else "Thread encerrada sem retornar resultado."
-                    registrar_retorno({"arquivo": str(tarefa["arquivo"].resolve()), "resultados": [], "erro": erro})
+                    executor.join()
+                    tarefas_ativas.pop(id_tarefa, None)
 
             if cancelamento_inicio is not None and agora - cancelamento_inicio >= 1:
                 for id_tarefa, tarefa in list(tarefas_ativas.items()):
@@ -207,6 +184,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                         tarefas_ativas.pop(id_tarefa, None)
 
             if cancelamento_inicio is not None and not tarefas_ativas:
+                for id_tarefa, pendente in list(retornos_pendentes.items()):
+                    registrar_retorno({"arquivo": pendente["arquivo"], "resultados": [], "erro": "Busca cancelada antes do recebimento do retorno da tarefa."})
+                    retornos_pendentes.pop(id_tarefa, None)
                 break
 
     finally:
