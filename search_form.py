@@ -8,10 +8,8 @@ import threading
 import time
 
 import history_manager
-import search_engine
 import search_form_ui
 from search_management import gerenciar_busca
-
 
 class SearchForm(ttk.Frame):
     def __init__(self, parent):
@@ -27,6 +25,7 @@ class SearchForm(ttk.Frame):
 
         self.progresso_lidos = 0
         self.progresso_processados = 0
+        self.erros_busca = []
 
         self._progresso_lock = threading.Lock()
         self._progresso_pendente = {}
@@ -95,141 +94,3 @@ class SearchForm(ttk.Frame):
 
     def _solicitar_cancelamento(self, event=None):
         self.cancel_event.set()
-        self.lbl_cancelar.pack_forget()
-        self.lbl_status.config(text="Cancelando...", foreground="#cc0000")
-
-    def _iniciar_busca(self):
-        local = self.combo_pasta.get().strip()
-        termo = self.combo_termo.get().strip()
-
-        if not local or not termo:
-            messagebox.showwarning("Aviso", "Preencha o local e o texto de busca.")
-            return
-
-        history_manager.salvar_busca(local, termo)
-
-        for row in self.tabela.get_children():
-            self.tabela.delete(row)
-
-        self._definir_estado_interface(bloqueado=True)
-        cancel_event = threading.Event()
-        self.cancel_event = cancel_event
-
-        with self._progresso_lock:
-            self._progresso_pendente.clear()
-
-        self.progresso_lidos = 0
-        self.progresso_processados = 0
-
-        self.progress_bar.stop()
-        self.progress_bar.configure(mode="indeterminate")
-        self.progress_bar.start(10)
-
-        self.lbl_status.config(text="Iniciando busca...", foreground="#000000")
-        self.lbl_processados.config(text="Processados: 0")
-        self.lbl_lidos.config(text="Lidos: 0")
-        self.lbl_cancelar.pack(side="right", anchor="e")
-
-        self.inicio_busca = time.perf_counter()
-        self.lbl_processados_rodape.config(text="Processados: 0")
-        self.lbl_tempo.config(text="Tempo: 00:00:00")
-        self._atualizar_cronometro()
-
-        threading.Thread(target=self._executar_busca, args=(local, termo, cancel_event), daemon=True).start()
-
-    def _atualizar_progresso_gui(self, tipo, valor, cancel_event):
-        if cancel_event.is_set():
-            return
-
-        if tipo == "lidos":
-            self.progresso_lidos = valor
-            self.lbl_lidos.config(text=f"Lidos: {valor}")
-        elif tipo == "processados":
-            self.progresso_processados = valor
-            self.lbl_processados.config(text=f"Processados: {valor}")
-            self.lbl_processados_rodape.config(text=f"Processados: {valor}")
-
-    def _executar_busca(self, local, termo, cancel_event):
-        def callback(tipo, valor):
-            with self._progresso_lock:
-                self._progresso_pendente[tipo] = valor
-
-        resultados, erros, foi_cancelado = gerenciar_busca(local, termo, callback_progresso=callback, cancel_event=cancel_event)
-
-        with self._progresso_lock:
-            self._progresso_pendente["finalizacao"] = (resultados, erros, foi_cancelado, cancel_event)
-
-    def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
-        self.progress_bar.stop()
-        self.progress_bar.configure(mode="determinate", value=0)
-        self._finalizar_cronometro()
-
-        if foi_cancelado or cancel_event.is_set():
-            messagebox.showinfo("FindIn", "Busca cancelada pelo usuário!")
-
-            if resultados:
-                for item in resultados:
-                    nome_arquivo = os.path.basename(item["arquivo"])
-                    caminho_completo = item["arquivo"]
-                    self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=("aviso_binario",) if item.get("aviso_binario") else ())
-
-            self.lbl_cancelar.pack_forget()
-            self._definir_estado_interface(bloqueado=False)
-
-            total_parcial = len(resultados)
-            if total_parcial > 0:
-                self.lbl_status.config(text=f"{total_parcial} ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", foreground="#000000")
-            else:
-                self.lbl_status.config(text="0 ocorrência(s) encontrada(s).", foreground="#000000")
-            return
-
-        self.lbl_cancelar.pack_forget()
-        self._definir_estado_interface(bloqueado=False)
-
-        if not resultados:
-            self.lbl_status.config(text="Busca concluída. Nenhum resultado encontrado.", foreground="#cc0000")
-        else:
-            for item in resultados:
-                nome_arquivo = os.path.basename(item["arquivo"])
-                caminho_completo = item["arquivo"]
-                self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=("aviso_binario",) if item.get("aviso_binario") else ())
-
-            self.lbl_status.config(text=f"Busca concluída! {len(resultados)} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
-    
-    
-    def _abrir_arquivo_selecionado(self, event):
-        item_selecionado = self.tabela.selection()
-        if not item_selecionado:
-            return
-
-        valores = self.tabela.item(item_selecionado[0], "values")
-        if len(valores) >= 4:
-            caminho_arquivo = valores[3]
-
-            if os.path.exists(caminho_arquivo):
-                try:
-                    if sys.platform == "win32":
-                        os.startfile(caminho_arquivo)
-                    elif sys.platform == "darwin":
-                        subprocess.call(["open", caminho_arquivo])
-                    else:
-                        subprocess.call(["xdg-open", caminho_arquivo])
-                except Exception as e:
-                    messagebox.showerror("Erro", f"Não foi possível abrir o arquivo:\n{e}")
-
-    def _monitorar_atualizacoes(self):
-        self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
-
-        with self._progresso_lock:
-            atualizacoes = self._progresso_pendente.copy()
-            self._progresso_pendente.clear()
-
-        finalizacao = atualizacoes.pop("finalizacao", None)
-
-        for tipo, valor in atualizacoes.items():
-            self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
-
-        if finalizacao is not None:
-            resultados, erros, foi_cancelado, cancel_event = finalizacao
-            self.erros_busca = erros
-            self._exibir_resultados(resultados, foi_cancelado, cancel_event)

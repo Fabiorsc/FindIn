@@ -1,4 +1,3 @@
-
 import math
 import multiprocessing
 import os
@@ -11,8 +10,6 @@ from pathlib import Path
 from search_file import search_content, excluded_files
 
 
-# NUM_MAX_TAREFAS = (os.cpu_count() or 1) * 2
-
 NUM_MAX_TAREFAS = (os.cpu_count() or 1) * 2
 NUM_VAGAS_RESERVADAS_THREADS = max(1, math.ceil(NUM_MAX_TAREFAS * 0.15))
 NUM_MAX_PROCESSOS = NUM_MAX_TAREFAS - NUM_VAGAS_RESERVADAS_THREADS
@@ -21,12 +18,10 @@ NUM_MAX_PROCESSOS = NUM_MAX_TAREFAS - NUM_VAGAS_RESERVADAS_THREADS
 def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno):
     try:
         retorno = search_content(arquivo, termo_busca, cancel_event)
-
         if not isinstance(retorno, dict) or "arquivo" not in retorno or "resultados" not in retorno:
             raise TypeError("A função de pesquisa retornou um resultado inválido.")
-
     except BaseException as erro:
-        retorno = {"arquivo": str(Path(arquivo).resolve()), "resultados": [], "erro": f"{type(erro).__name__}: {erro}"}
+        retorno = {"arquivo": str(arquivo), "resultados": [], "erro": f"{type(erro).__name__}: {erro}"}
 
     fila_retorno.put({"id": id_tarefa, "retorno": retorno})
 
@@ -49,8 +44,6 @@ def _listar_arquivos(caminho, extensao, cancel_event, callback_progresso, erros)
             yield caminho
         return
 
-    padrao = f"*.{extensao}" if extensao != "*" else "*"
-
     for diretorio, subdiretorios, arquivos in os.walk(caminho, onerror=registrar_erro):
         if cancel_event.is_set():
             return
@@ -68,7 +61,6 @@ def _listar_arquivos(caminho, extensao, cancel_event, callback_progresso, erros)
                 continue
 
             total_lidos += 1
-
             if callback_progresso:
                 callback_progresso("lidos", total_lidos)
 
@@ -101,195 +93,3 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
     def iniciar_tarefa(arquivo):
         nonlocal proximo_id
-
-        id_tarefa = proximo_id
-        proximo_id += 1
-        tipo = _tipo_execucao(arquivo)
-        evento = cancelamento_processos if tipo == "process" else evento_cancelamento
-        caminho_arquivo = str(arquivo.resolve())
-        argumentos = (id_tarefa, caminho_arquivo, termo_busca, evento, fila_retorno)
-
-        if tipo == "process":
-            executor = contexto.Process(target=_executar_tarefa, args=argumentos)
-        else:
-            executor = threading.Thread(target=_executar_tarefa, args=argumentos, daemon=True)
-
-        tarefas_ativas[id_tarefa] = {"arquivo": caminho_arquivo, "tipo": tipo, "executor": executor}
-        retornos_pendentes[id_tarefa] = {"arquivo": caminho_arquivo}
-        executor.start()
-
-    def registrar_retorno(retorno):
-        nonlocal processados
-
-        arquivo = retorno["arquivo"]
-
-        if retorno.get("erro"):
-            erros.append({"arquivo": arquivo, "erro": retorno["erro"]})
-
-        if re.search(re.escape(termo_busca), Path(arquivo).name, re.IGNORECASE):
-            resultados.append({"arquivo": arquivo, "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
-
-        if retorno["resultados"]:
-            resultados.extend(retorno["resultados"])
-
-        processados += 1
-
-        if callback_progresso:
-            callback_progresso("processados", processados)
-
-    def tratar_mensagem_retorno(mensagem):
-        id_tarefa = mensagem.get("id")
-        pendente = retornos_pendentes.get(id_tarefa)
-
-        if pendente is None:
-            erros.append({"arquivo": "Desconhecido", "erro": f"Retorno recebido com identificador desconhecido ou duplicado: {id_tarefa}"})
-            return
-
-        retorno = mensagem.get("retorno")
-
-        if not isinstance(retorno, dict) or "arquivo" not in retorno or "resultados" not in retorno:
-            retorno = {"arquivo": pendente["arquivo"], "resultados": [], "erro": "A tarefa enviou um retorno inválido."}
-
-        retornos_pendentes.pop(id_tarefa)
-        registrar_retorno(retorno)
-
-    def drenar_fila_retorno():
-        while True:
-            try:
-                mensagem = fila_retorno.get_nowait()
-            except queue.Empty:
-                break
-            tratar_mensagem_retorno(mensagem)
-
-    try:
-        while not fim_lista or tarefas_ativas or arquivos_processos_pendentes:
-            agora = time.monotonic()
-
-            if evento_cancelamento.is_set():
-                if cancelamento_inicio is None:
-                    cancelamento_inicio = agora
-                cancelamento_processos.set()
-                fim_lista = True
-                arquivos_processos_pendentes.clear()
-
-            while len(tarefas_ativas) < NUM_MAX_TAREFAS:
-                if evento_cancelamento.is_set():
-                    break
-
-                processos_ativos = sum(1 for tarefa in tarefas_ativas.values() if tarefa["tipo"] == "process")
-
-                if arquivos_processos_pendentes and processos_ativos < NUM_MAX_PROCESSOS:
-                    iniciar_tarefa(arquivos_processos_pendentes.pop(0))
-                    continue
-
-                if fim_lista:
-                    break
-
-                try:
-                    arquivo = next(arquivos)
-                except StopIteration:
-                    fim_lista = True
-                    break
-
-                if arquivo.suffix.lower() in excluded_files:
-                    if re.search(re.escape(termo_busca), arquivo.name, re.IGNORECASE):
-                        resultados.append({"arquivo": str(arquivo.resolve()), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
-                    processados += 1
-                    if callback_progresso:
-                        callback_progresso("processados", processados)
-                    continue
-
-                if _tipo_execucao(arquivo) == "process" and processos_ativos >= NUM_MAX_PROCESSOS:
-                    arquivos_processos_pendentes.append(arquivo)
-                    continue
-
-                iniciar_tarefa(arquivo)
-
-            try:
-                mensagem = fila_retorno.get(timeout=0.05)
-                tratar_mensagem_retorno(mensagem)
-            except queue.Empty:
-                pass
-
-            tarefas_concluidas = {}
-
-            for id_tarefa, tarefa in list(tarefas_ativas.items()):
-                executor = tarefa["executor"]
-
-                if not executor.is_alive():
-                    executor.join()
-                    tarefas_ativas.pop(id_tarefa)
-                    tarefas_concluidas[id_tarefa] = tarefa
-
-            agora = time.monotonic()
-
-            if cancelamento_inicio is not None and agora - cancelamento_inicio >= 1:
-                for id_tarefa, tarefa in list(tarefas_ativas.items()):
-                    if tarefa["tipo"] == "process":
-                        executor = tarefa["executor"]
-
-                        if executor.is_alive():
-                            executor.terminate()
-
-                        executor.join()
-                        tarefas_ativas.pop(id_tarefa)
-                        tarefas_concluidas[id_tarefa] = tarefa
-
-            drenar_fila_retorno()
-
-            for id_tarefa, tarefa in tarefas_concluidas.items():
-                pendente = retornos_pendentes.pop(id_tarefa, None)
-
-                if pendente is not None:
-                    if evento_cancelamento.is_set():
-                        erro = "Busca cancelada antes do recebimento do retorno da tarefa."
-                    elif tarefa["tipo"] == "process":
-                        erro = f"Processo encerrado sem enviar o retorno da tarefa. Código de saída: {tarefa['executor'].exitcode}"
-                    else:
-                        erro = "Thread encerrada sem enviar o retorno da tarefa."
-
-                    erros.append({"arquivo": pendente["arquivo"], "erro": erro})
-                    processados += 1
-
-                    if callback_progresso:
-                        callback_progresso("processados", processados)
-
-            if (cancelamento_inicio is not None or fim_lista) and not tarefas_ativas and not arquivos_processos_pendentes:
-                drenar_fila_retorno()
-
-                for id_tarefa, pendente in list(retornos_pendentes.items()):
-                    erro = "Busca cancelada antes do recebimento do retorno da tarefa." if evento_cancelamento.is_set() else "Executor encerrou sem enviar o retorno da tarefa."
-                    erros.append({"arquivo": pendente["arquivo"], "erro": erro})
-                    processados += 1
-
-                    if callback_progresso:
-                        callback_progresso("processados", processados)
-
-                    retornos_pendentes.pop(id_tarefa)
-
-                break
-
-    finally:
-        if tarefas_ativas:
-            evento_cancelamento.set()
-            cancelamento_processos.set()
-
-            for tarefa in tarefas_ativas.values():
-                executor = tarefa["executor"]
-
-                if tarefa["tipo"] == "process":
-                    if executor.is_alive():
-                        executor.terminate()
-                    executor.join()
-                else:
-                    executor.join()
-
-        drenar_fila_retorno()
-
-        for id_tarefa, pendente in list(retornos_pendentes.items()):
-            erros.append({"arquivo": pendente["arquivo"], "erro": "Tarefa encerrada sem que seu retorno fosse recebido."})
-            retornos_pendentes.pop(id_tarefa)
-
-        gerenciador_fila.shutdown()
-
-    return resultados, erros, evento_cancelamento.is_set()
