@@ -27,6 +27,7 @@ class SearchForm(ttk.Frame):
 
         self.progresso_lidos = 0
         self.progresso_processados = 0
+        self.erros_busca = []
 
         self._progresso_lock = threading.Lock()
         self._progresso_pendente = {}
@@ -155,13 +156,13 @@ class SearchForm(ttk.Frame):
                 self._progresso_pendente[tipo] = valor
 
 
-        resultados, foi_cancelado = gerenciar_busca(local, termo, callback_progresso=callback, cancel_event=cancel_event)
+        resultados, erros, foi_cancelado = gerenciar_busca(local, termo, callback_progresso=callback, cancel_event=cancel_event)
         # resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
         #     local, termo, callback_progresso=callback, cancel_event=cancel_event
         # )
 
         with self._progresso_lock:
-            self._progresso_pendente["finalizacao"] = (resultados, foi_cancelado, cancel_event)
+            self._progresso_pendente["finalizacao"] = (resultados, erros, foi_cancelado, cancel_event)
 
 
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
@@ -235,5 +236,6 @@ class SearchForm(ttk.Frame):
             self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
 
         if finalizacao is not None:
-            resultados, foi_cancelado, cancel_event = finalizacao
+            resultados, erros, foi_cancelado, cancel_event = finalizacao
+            self.erros_busca = erros
             self._exibir_resultados(resultados, foi_cancelado, cancel_event)
