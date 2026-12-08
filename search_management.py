@@ -63,7 +63,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     caminho = Path(caminho_alvo)
 
     if not caminho.exists():
-        return [], False
+        return [], [], False
 
     evento_cancelamento = cancel_event or threading.Event()
     contexto = multiprocessing.get_context("spawn")
@@ -74,6 +74,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     arquivos_processos_pendentes = []
     tarefas_ativas = {}
     resultados = []
+    erros = []
     proximo_id = 0
     processados = 0
     fim_lista = False
@@ -100,6 +101,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         nonlocal processados
 
         arquivo = retorno["arquivo"]
+
+        if retorno.get("erro"):
+            erros.append({"arquivo": arquivo, "erro": retorno["erro"]})
 
         if re.search(re.escape(termo_busca), Path(arquivo).name, re.IGNORECASE):
             resultados.append({"arquivo": arquivo, "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
@@ -141,6 +145,8 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                     break
 
                 if arquivo.suffix.lower() in excluded_files:
+                    if re.search(re.escape(termo_busca), arquivo.name, re.IGNORECASE):
+                        resultados.append({"arquivo": str(arquivo.resolve()), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
                     processados += 1
                     if callback_progresso:
                         callback_progresso("processados", processados)
@@ -216,7 +222,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         fila_retorno.close()
         fila_retorno.join_thread()
 
-    return resultados, evento_cancelamento.is_set()
+    return resultados, erros, evento_cancelamento.is_set()
 
 # def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=None, cancel_event=None):
 #     caminho = Path(caminho_alvo)
