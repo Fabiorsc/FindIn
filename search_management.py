@@ -16,6 +16,7 @@ from search_file import search_content, excluded_files
 NUM_MAX_TAREFAS = (os.cpu_count() or 1) * 2
 NUM_VAGAS_RESERVADAS_THREADS = max(1, math.ceil(NUM_MAX_TAREFAS * 0.15))
 NUM_MAX_PROCESSOS = NUM_MAX_TAREFAS - NUM_VAGAS_RESERVADAS_THREADS
+TEMPO_LIMITE_CANCELAMENTO = 1
 
 
 def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno):
@@ -28,7 +29,14 @@ def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno
     except BaseException as erro:
         retorno = {"arquivo": str(Path(arquivo).resolve()), "resultados": [], "erro": f"{type(erro).__name__}: {erro}"}
 
-    fila_retorno.put({"id": id_tarefa, "retorno": retorno})
+    if cancel_event.is_set():
+        return
+
+    try:
+        fila_retorno.put({"id": id_tarefa, "retorno": retorno})
+    except Exception:
+        if not cancel_event.is_set():
+            raise
 
 
 def _tipo_execucao(arquivo):
@@ -85,7 +93,6 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     contexto = multiprocessing.get_context("spawn")
     gerenciador_fila = None
     fila_retorno = None
-    cancelamento_processos = contexto.Event()
 
     arquivos_processos_pendentes = []
     tarefas_ativas = {}
@@ -104,7 +111,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         id_tarefa = proximo_id
         proximo_id += 1
         tipo = _tipo_execucao(arquivo)
-        evento = cancelamento_processos if tipo == "process" else evento_cancelamento
+        evento = contexto.Event() if tipo == "process" else threading.Event()
         caminho_arquivo = str(arquivo.resolve())
         argumentos = (id_tarefa, caminho_arquivo, termo_busca, evento, fila_retorno)
 
@@ -114,7 +121,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             executor = threading.Thread(target=_executar_tarefa, args=argumentos, daemon=True)
 
         executor.start()
-        tarefas_ativas[id_tarefa] = {"arquivo": caminho_arquivo, "tipo": tipo, "executor": executor}
+        tarefas_ativas[id_tarefa] = {"arquivo": caminho_arquivo, "tipo": tipo, "executor": executor, "cancel_event": evento}
         retornos_pendentes[id_tarefa] = {"arquivo": caminho_arquivo}
 
     def registrar_retorno(retorno):
@@ -170,7 +177,8 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             if evento_cancelamento.is_set():
                 if cancelamento_inicio is None:
                     cancelamento_inicio = agora
-                cancelamento_processos.set()
+                for tarefa in tarefas_ativas.values():
+                    tarefa["cancel_event"].set()
                 fim_lista = True
                 arquivos_processos_pendentes.clear()
 
@@ -224,14 +232,25 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
             agora = time.monotonic()
 
-            if cancelamento_inicio is not None and agora - cancelamento_inicio >= 1:
+            if cancelamento_inicio is not None and agora - cancelamento_inicio >= TEMPO_LIMITE_CANCELAMENTO:
                 for id_tarefa, tarefa in list(tarefas_ativas.items()):
-                    if tarefa["tipo"] == "process":
-                        executor = tarefa["executor"]
+                    executor = tarefa["executor"]
 
+                    if tarefa["tipo"] == "process":
                         if executor.is_alive():
                             executor.terminate()
-
+                        executor.join()
+                        tarefas_ativas.pop(id_tarefa)
+                        tarefas_concluidas[id_tarefa] = tarefa
+                    elif executor.is_alive():
+                        tarefas_ativas.pop(id_tarefa)
+                        pendente = retornos_pendentes.pop(id_tarefa, None)
+                        if pendente is not None:
+                            erros.append({"arquivo": pendente["arquivo"], "erro": "Thread abandonada após exceder o tempo limite de cancelamento. A execução foi sinalizada para não publicar retorno."})
+                            processados += 1
+                            if callback_progresso:
+                                callback_progresso("processados", processados)
+                    else:
                         executor.join()
                         tarefas_ativas.pop(id_tarefa)
                         tarefas_concluidas[id_tarefa] = tarefa
@@ -278,16 +297,14 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     finally:
         if tarefas_ativas:
             evento_cancelamento.set()
-            cancelamento_processos.set()
+                for tarefa in tarefas_ativas.values():
+                tarefa["cancel_event"].set()
 
             for tarefa in tarefas_ativas.values():
                 executor = tarefa["executor"]
-
-                if tarefa["tipo"] == "process":
-                    if executor.is_alive():
-                        executor.terminate()
-                    executor.join()
-                else:
+                executor.join(timeout=TEMPO_LIMITE_CANCELAMENTO)
+                if tarefa["tipo"] == "process" and executor.is_alive():
+                    executor.terminate()
                     executor.join()
 
         if fila_retorno is not None:
