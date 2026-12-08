@@ -23,6 +23,8 @@ class SearchForm(ttk.Frame):
         self.pack(fill="both", expand=True)
         search_form_ui.build_ui(self)
         self.tabela.tag_configure("erro", foreground="#cc0000")
+        self.tabela.tag_configure("aviso_binario", foreground="#d99a00")
+        self.tabela.tag_configure("aviso_validacao", foreground="#d99a00")
 
         self.progresso_lidos = 0
         self.progresso_processados = 0
@@ -170,7 +172,7 @@ class SearchForm(ttk.Frame):
     def _inserir_resultado(self, item):
         nome_arquivo = os.path.basename(item["arquivo"])
         caminho_completo = item["arquivo"]
-        tag = "erro" if item.get("erro") else "aviso_binario" if item.get("aviso_binario") else ()
+        tag = "erro" if item.get("erro") else "aviso_validacao" if item.get("aviso_validacao") else "aviso_binario" if item.get("aviso_binario") else ()
         self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=(tag,) if tag else ())
 
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
