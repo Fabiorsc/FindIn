@@ -150,6 +150,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     def iniciar_tarefa(arquivo):
         nonlocal proximo_id
 
+        if evento_cancelamento.is_set():
+            return False
+
         id_tarefa = proximo_id
         proximo_id += 1
         tipo = _tipo_execucao(arquivo)
@@ -165,6 +168,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         executor.start()
         tarefas_ativas[id_tarefa] = {"arquivo": caminho_arquivo, "tipo": tipo, "executor": executor, "cancel_event": evento}
         retornos_pendentes[id_tarefa] = {"arquivo": caminho_arquivo}
+        return True
 
     def registrar_erro_tarefa(arquivo, mensagem, tipo_erro="execucao", adiar_exibicao=False):
         erros.append({"arquivo": arquivo, "erro": mensagem, "tipo_erro": tipo_erro})
@@ -243,7 +247,8 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                 processos_ativos = sum(1 for tarefa in tarefas_ativas.values() if tarefa["tipo"] == "process")
 
                 if arquivos_processos_pendentes and processos_ativos < NUM_MAX_PROCESSOS:
-                    iniciar_tarefa(arquivos_processos_pendentes.pop(0))
+                    if not iniciar_tarefa(arquivos_processos_pendentes.pop(0)):
+                        break
                     continue
 
                 if fim_lista:
@@ -266,7 +271,8 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                     arquivos_processos_pendentes.append(arquivo)
                     continue
 
-                iniciar_tarefa(arquivo)
+                if not iniciar_tarefa(arquivo):
+                    break
 
             try:
                 mensagem = fila_retorno.get(timeout=0.05)
