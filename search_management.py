@@ -113,9 +113,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         else:
             executor = threading.Thread(target=_executar_tarefa, args=argumentos, daemon=True)
 
+        executor.start()
         tarefas_ativas[id_tarefa] = {"arquivo": caminho_arquivo, "tipo": tipo, "executor": executor}
         retornos_pendentes[id_tarefa] = {"arquivo": caminho_arquivo}
-        executor.start()
 
     def registrar_retorno(retorno):
         nonlocal processados
