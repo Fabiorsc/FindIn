@@ -84,7 +84,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
         id_tarefa = proximo_id
         proximo_id += 1
-        tipo = _tipo_execucao(arquivo)
+        tipo = _tipo_execucao(arquivo) # Precess ou Thread
         evento = cancelamento_processos if tipo == "process" else evento_cancelamento
         argumentos = (id_tarefa, str(arquivo.resolve()), termo_busca, evento, fila_retorno)
 

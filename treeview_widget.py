@@ -5,6 +5,7 @@ class Treeview(ttk.Treeview):
     """Treeview personalizado com suporte automático a Tooltip flutuante ao passar o mouse."""
     def __init__(self, master=None, **kw):
         super().__init__(master, **kw)
+        self.tag_configure("aviso_binario", foreground="#A65E00")
         self.tooltip_window = None
         self.current_item = None
 

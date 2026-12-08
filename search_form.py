@@ -163,6 +163,7 @@ class SearchForm(ttk.Frame):
         with self._progresso_lock:
             self._progresso_pendente["finalizacao"] = (resultados, foi_cancelado, cancel_event)
 
+
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
         self.progress_bar.stop()
         self.progress_bar.configure(mode="determinate", value=0)
@@ -175,7 +176,7 @@ class SearchForm(ttk.Frame):
                 for item in resultados:
                     nome_arquivo = os.path.basename(item["arquivo"])
                     caminho_completo = item["arquivo"]
-                    self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo))
+                    self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=("aviso_binario",) if item.get("aviso_binario") else ())
 
             self.lbl_cancelar.pack_forget()
             self._definir_estado_interface(bloqueado=False)
@@ -196,10 +197,11 @@ class SearchForm(ttk.Frame):
             for item in resultados:
                 nome_arquivo = os.path.basename(item["arquivo"])
                 caminho_completo = item["arquivo"]
-                self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo))
+                self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=("aviso_binario",) if item.get("aviso_binario") else ())
 
             self.lbl_status.config(text=f"Busca concluída! {len(resultados)} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
-
+    
+    
     def _abrir_arquivo_selecionado(self, event):
         item_selecionado = self.tabela.selection()
         if not item_selecionado:

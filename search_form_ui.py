@@ -2,7 +2,8 @@
 import tkinter as tk
 from tkinter import ttk
 
-import search_engine
+
+import search_management
 from treeview_widget import Treeview
 
 
@@ -66,7 +67,7 @@ def build_ui(form):
     form.lbl_tempo = ttk.Label(frame_rodape, text="Tempo: 00:00:00", foreground="#777777")
     form.lbl_tempo.grid(row=0, column=1)
 
-    form.lbl_search_core = ttk.Label(frame_rodape, text=f"search core: {search_engine.NUM_THREADS}", foreground="#777777")
+    form.lbl_search_core = ttk.Label(frame_rodape, text=f"search core: {search_management.NUM_MAX_TAREFAS}", foreground="#777777")
     form.lbl_search_core.grid(row=0, column=2, sticky="e")
 
     # --- Painel Inferior: Tabela de Resultados ---

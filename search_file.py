@@ -12,7 +12,7 @@ warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 excluded_files = {".exe", ".dll", ".so", ".bin", ".pyc", ".class", ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".ico", 
                   ".mp3", ".wav", ".mp4", ".avi", ".mkv", ".mov", ".flv", ".wmv", ".zip", ".rar", ".7z", ".tar", ".gz", ".iso", ".dmg", ".pkg",
                   ".db", }
-
+AVISO_FORMATO_ANTIGO = "Formato antigo do Word/Excel. A pesquisa foi realizada diretamente no conteúdo binário do arquivo. Os dados apresentados podem estar incorretos ou incompletos."
 
 def _ler_texto_plano(caminho, cancel_event=None):
     with open(caminho, "r", encoding="utf-8", errors="ignore") as f:
@@ -65,6 +65,11 @@ def _ler_pdf(caminho, cancel_event=None):
                 if linha.strip():
                     yield num_pagina, f"[Pág. {num_pagina}] {linha.strip()}"
 
+def _ler_doc(caminho, cancel_event=None):
+    yield from _ler_texto_plano(caminho, cancel_event)
+
+def _ler_xls(caminho, cancel_event=None):
+    yield from _ler_texto_plano(caminho, cancel_event)
 
 def _buscar_em_arquivo(caminho_arquivo, termo_busca, cancel_event=None):
     resultados = []
@@ -84,13 +89,24 @@ def _buscar_em_arquivo(caminho_arquivo, termo_busca, cancel_event=None):
         linhas = _ler_xlsx(caminho_arquivo, cancel_event)
     elif ext == ".pdf":
         linhas = _ler_pdf(caminho_arquivo, cancel_event)
+    elif ext == ".doc":
+        linhas = _ler_doc(caminho_arquivo, cancel_event)
+    elif ext == ".xls":
+        linhas = _ler_xls(caminho_arquivo, cancel_event)
     else:
         linhas = _ler_texto_plano(caminho_arquivo, cancel_event)
+
+    formato_antigo = ext in (".doc", ".xls")
 
     for num_linha, linha in linhas:
         if cancel_event and cancel_event.is_set():
             break
+
         if re.search(re.escape(termo_busca), linha, re.IGNORECASE):
+            if formato_antigo:
+                resultados.append({"arquivo": str(caminho_arquivo), "linha": "Aviso", "conteudo": AVISO_FORMATO_ANTIGO, "aviso_binario": True})
+                break
+
             resultados.append({"arquivo": str(caminho_arquivo), "linha": num_linha, "conteudo": linha})
 
     return resultados

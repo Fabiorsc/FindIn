@@ -1,11 +1,12 @@
 {
     "pastas": [
-        "C:/@Fabio/Python",
-        "C:/@Fabio/Workspace"
+        "C:/@Fabio/Workspace/Ajuste MOU1/MOU1-Docs provaveis para correção",
+        "C:/@Fabio/Workspace",
+        "C:/@Fabio/Python"
     ],
     "termos": [
-        "workspacefolder",
         "mou",
+        "workspacefolder",
         "findin"
     ]
 }
