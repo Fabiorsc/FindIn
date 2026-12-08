@@ -10,6 +10,7 @@ import time
 import history_manager
 import search_engine
 import search_form_ui
+from search_management import gerenciar_busca
 
 
 class SearchForm(ttk.Frame):
@@ -153,9 +154,11 @@ class SearchForm(ttk.Frame):
             with self._progresso_lock:
                 self._progresso_pendente[tipo] = valor
 
-        resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
-            local, termo, callback_progresso=callback, cancel_event=cancel_event
-        )
+
+        resultados, foi_cancelado = gerenciar_busca(local, termo, callback_progresso=callback, cancel_event=cancel_event)
+        # resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
+        #     local, termo, callback_progresso=callback, cancel_event=cancel_event
+        # )
 
         with self._progresso_lock:
             self._progresso_pendente["finalizacao"] = (resultados, foi_cancelado, cancel_event)
