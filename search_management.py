@@ -83,8 +83,8 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
     evento_cancelamento = cancel_event or threading.Event()
     contexto = multiprocessing.get_context("spawn")
-    gerenciador_fila = contexto.Manager()
-    fila_retorno = gerenciador_fila.Queue()
+    gerenciador_fila = None
+    fila_retorno = None
     cancelamento_processos = contexto.Event()
 
     arquivos_processos_pendentes = []
@@ -161,6 +161,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             tratar_mensagem_retorno(mensagem)
 
     try:
+        gerenciador_fila = contexto.Manager()
+        fila_retorno = gerenciador_fila.Queue()
+
         while not fim_lista or tarefas_ativas or arquivos_processos_pendentes:
             agora = time.monotonic()
 
@@ -267,6 +270,11 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
                 break
 
+    except Exception as erro:
+        erros.append({"arquivo": str(caminho), "erro": f"Falha na infraestrutura de execução ou comunicação da fila: {type(erro).__name__}: {erro}"})
+        evento_cancelamento.set()
+        cancelamento_processos.set()
+
     finally:
         if tarefas_ativas:
             evento_cancelamento.set()
@@ -282,12 +290,20 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                 else:
                     executor.join()
 
-        drenar_fila_retorno()
+        if fila_retorno is not None:
+            try:
+                drenar_fila_retorno()
+            except Exception as erro:
+                erros.append({"arquivo": str(caminho), "erro": f"Falha ao receber retornos durante o encerramento: {type(erro).__name__}: {erro}"})
 
         for id_tarefa, pendente in list(retornos_pendentes.items()):
             erros.append({"arquivo": pendente["arquivo"], "erro": "Tarefa encerrada sem que seu retorno fosse recebido."})
             retornos_pendentes.pop(id_tarefa)
 
-        gerenciador_fila.shutdown()
+        if gerenciador_fila is not None:
+            try:
+                gerenciador_fila.shutdown()
+            except Exception as erro:
+                erros.append({"arquivo": str(caminho), "erro": f"Falha ao encerrar o gerenciador da fila: {type(erro).__name__}: {erro}"})
 
     return resultados, erros, evento_cancelamento.is_set()
