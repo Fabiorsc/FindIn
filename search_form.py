@@ -153,14 +153,17 @@ class SearchForm(ttk.Frame):
             with self._progresso_lock:
                 self._progresso_pendente[tipo] = valor
 
-
-        resultados, erros, foi_cancelado = gerenciar_busca(local, termo, callback_progresso=callback, cancel_event=cancel_event)
-        # resultados, foi_cancelado = search_engine.buscar_texto_paralelo(
-        #     local, termo, callback_progresso=callback, cancel_event=cancel_event
-        # )
+        erro_gerenciamento = None
+        try:
+            resultados, erros, foi_cancelado = gerenciar_busca(local, termo, callback_progresso=callback, cancel_event=cancel_event)
+        except Exception as erro:
+            resultados = []
+            erros = [{"arquivo": local, "erro": f"{type(erro).__name__}: {erro}"}]
+            foi_cancelado = cancel_event.is_set()
+            erro_gerenciamento = f"{type(erro).__name__}: {erro}"
 
         with self._progresso_lock:
-            self._progresso_pendente["finalizacao"] = (resultados, erros, foi_cancelado, cancel_event)
+            self._progresso_pendente["finalizacao"] = (resultados, erros, foi_cancelado, cancel_event, erro_gerenciamento)
 
 
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
@@ -234,6 +237,8 @@ class SearchForm(ttk.Frame):
             self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
 
         if finalizacao is not None:
-            resultados, erros, foi_cancelado, cancel_event = finalizacao
+            resultados, erros, foi_cancelado, cancel_event, erro_gerenciamento = finalizacao
             self.erros_busca = erros
             self._exibir_resultados(resultados, foi_cancelado, cancel_event)
+            if erro_gerenciamento:
+                self.lbl_status.config(text=f"Falha ao executar a busca: {erro_gerenciamento}", foreground="#cc0000")
