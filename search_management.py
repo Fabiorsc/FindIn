@@ -31,7 +31,11 @@ def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno
             avisos_validacao.append("A função de pesquisa retornou uma estrutura inválida.")
 
         arquivo_retorno = retorno.get("arquivo")
-        if not isinstance(arquivo_retorno, str) or not arquivo_retorno.strip() or str(Path(arquivo_retorno).resolve()) != caminho_original:
+        try:
+            arquivo_retorno_valido = isinstance(arquivo_retorno, str) and bool(arquivo_retorno.strip()) and str(Path(arquivo_retorno).resolve()) == caminho_original
+        except (OSError, RuntimeError, ValueError):
+            arquivo_retorno_valido = False
+        if not arquivo_retorno_valido:
             avisos_validacao.append("A identificação do arquivo retornada pela função de pesquisa era inválida ou divergente. Foi utilizado o caminho original da tarefa.")
 
         resultados = retorno.get("resultados")
