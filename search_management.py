@@ -292,12 +292,13 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     except Exception as erro:
         erros.append({"arquivo": str(caminho), "erro": f"Falha na infraestrutura de execução ou comunicação da fila: {type(erro).__name__}: {erro}"})
         evento_cancelamento.set()
-        cancelamento_processos.set()
+        for tarefa in tarefas_ativas.values():
+            tarefa["cancel_event"].set()
 
     finally:
         if tarefas_ativas:
             evento_cancelamento.set()
-                for tarefa in tarefas_ativas.values():
+            for tarefa in tarefas_ativas.values():
                 tarefa["cancel_event"].set()
 
             for tarefa in tarefas_ativas.values():
