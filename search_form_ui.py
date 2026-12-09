@@ -71,15 +71,17 @@ def build_ui(form):
     frame_tabela = ttk.Frame(form)
     frame_tabela.pack(fill="both", expand=True)
 
-    colunas = ("arquivo", "linha", "conteudo", "caminho_full")
+    colunas = ("arquivo", "pasta", "linha", "conteudo", "caminho_full")
     form.tabela = Treeview(frame_tabela, columns=colunas, show="headings", selectmode="browse")
 
     form.tabela.heading("arquivo", text="Arquivo")
+    form.tabela.heading("pasta", text="Pasta")
     form.tabela.heading("linha", text="Linha")
     form.tabela.heading("conteudo", text="Trecho Encontrado")
     form.tabela.heading("caminho_full", text="")
 
     form.tabela.column("arquivo", width=180, minwidth=120, anchor="w")
+    form.tabela.column("pasta", width=300, minwidth=180, anchor="w")
     form.tabela.column("linha", width=70, minwidth=50, anchor="center")
     form.tabela.column("conteudo", width=550, minwidth=200, anchor="w")
     form.tabela.column("caminho_full", width=0, stretch=False)
