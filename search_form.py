@@ -249,18 +249,18 @@ class SearchForm(ttk.Frame):
 
         valores = self.tabela.item(item_selecionado[0], "values")
         if len(valores) >= 4:
-            caminho_arquivo = valores[3]
+            caminho_arquivo = os.path.normpath(valores[3])
 
             if os.path.isfile(caminho_arquivo):
                 try:
                     if sys.platform == "win32":
-                        subprocess.Popen(["explorer", f"/select,{os.path.normpath(caminho_arquivo)}"])
+                        subprocess.Popen(f'explorer.exe /select,"{caminho_arquivo}"')
                     else:
                         messagebox.showerror("Erro", "A opção Localizar está disponível somente no Windows.")
                 except Exception as e:
                     messagebox.showerror("Erro", f"Não foi possível localizar o arquivo no Explorer:\n{e}")
             else:
-                messagebox.showerror("Erro", "O arquivo não foi encontrado.");
+                messagebox.showerror("Erro", "O arquivo não foi encontrado.")
 
     def _monitorar_atualizacoes(self):
         self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
