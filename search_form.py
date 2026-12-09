@@ -208,7 +208,7 @@ class SearchForm(ttk.Frame):
             # self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#008800")
 
 
-    def _abrir_arquivo_selecionado(self, event):
+    def _abrir_arquivo_selecionado(self, event=None):
         item_selecionado = self.tabela.selection()
         if not item_selecionado:
             return
@@ -227,6 +227,40 @@ class SearchForm(ttk.Frame):
                         subprocess.call(["xdg-open", caminho_arquivo])
                 except Exception as e:
                     messagebox.showerror("Erro", f"Não foi possível abrir o arquivo:\n{e}")
+
+    def _exibir_menu_contexto(self, event):
+        item = self.tabela.identify_row(event.y)
+        if not item:
+            return
+
+        self.tabela.selection_set(item)
+        self.tabela.focus(item)
+
+        menu = tk.Menu(self, tearoff=0)
+        menu.add_command(label="Abrir", command=self._abrir_arquivo_selecionado)
+        menu.add_command(label="Localizar", command=self._localizar_arquivo_selecionado)
+        menu.tk_popup(event.x_root, event.y_root)
+        menu.grab_release()
+
+    def _localizar_arquivo_selecionado(self):
+        item_selecionado = self.tabela.selection()
+        if not item_selecionado:
+            return
+
+        valores = self.tabela.item(item_selecionado[0], "values")
+        if len(valores) >= 4:
+            caminho_arquivo = valores[3]
+
+            if os.path.isfile(caminho_arquivo):
+                try:
+                    if sys.platform == "win32":
+                        subprocess.Popen(["explorer", f"/select,{os.path.normpath(caminho_arquivo)}"])
+                    else:
+                        messagebox.showerror("Erro", "A opção Localizar está disponível somente no Windows.")
+                except Exception as e:
+                    messagebox.showerror("Erro", f"Não foi possível localizar o arquivo no Explorer:\n{e}")
+            else:
+                messagebox.showerror("Erro", "O arquivo não foi encontrado.");
 
     def _monitorar_atualizacoes(self):
         self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
