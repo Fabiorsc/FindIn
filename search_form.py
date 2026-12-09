@@ -34,7 +34,6 @@ class SearchForm(ttk.Frame):
         self._progresso_pendente = {}
         self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
         self._resultados_pendentes = []
-        # self.num_ocorrencias = 0
 
     def _selecionar_local(self):
         menu = tk.Menu(self, tearoff=0)
@@ -136,7 +135,6 @@ class SearchForm(ttk.Frame):
 
         threading.Thread(target=self._executar_busca, args=(local, termo, cancel_event), daemon=True).start()
 
-    # def _atualizar_progresso_gui(self, tipo, valor, cancel_event):
     def _atualizar_progresso_gui(self, tipo, valor, cancel_event):
         if cancel_event.is_set():
             return
@@ -178,7 +176,6 @@ class SearchForm(ttk.Frame):
 
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
         self.progress_bar.stop()
-        # self.progress_bar.configure(mode="determinate", value=0)
         self._finalizar_cronometro()
 
         if foi_cancelado or cancel_event.is_set():
@@ -189,7 +186,7 @@ class SearchForm(ttk.Frame):
 
             total_ocorrencias = sum(1 for item in resultados if not item.get("erro") and not item.get("aviso_validacao"))
             if total_ocorrencias > 0:
-                self.lbl_status.config(text=f"{total_ocorrencias:,}".replace(",",".") + " ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", foreground="#000000")
+                self.lbl_status.config(text=f"{total_ocorrencias:,}".replace(",",".") + " ocorrência(s) encontrada(s) até a interrupção.", foreground="#000000")
             else:
                 self.lbl_status.config(text="0 ocorrência(s) encontrada(s).", foreground="#000000")
             return
@@ -202,10 +199,8 @@ class SearchForm(ttk.Frame):
         if total_ocorrencias == 0:
             self.lbl_status.config(text="Nenhuma ocorrência encontrada. Busca concluída! ", foreground="#cc0000")
         else:
-            self.lbl_status.config(text=f"{total_ocorrencias:,}".replace(",",".") + " ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#000000")
-            # self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#008800")
-
-
+            self.lbl_status.config(text=f"{total_ocorrencias:,}".replace(",",".") + " ocorrência(s) encontrada(s). Busca concluída!", foreground="#000000")
+    
     def _abrir_arquivo_selecionado(self, event=None):
         item_selecionado = self.tabela.selection()
         if not item_selecionado:

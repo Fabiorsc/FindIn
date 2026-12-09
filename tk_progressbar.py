@@ -30,7 +30,6 @@ class ProgressBarIndeterminada(tk.Canvas):
             self.after_cancel(self._after_id)
             self._after_id = None
             self._fill_start = 0
-            # self._fill_end = max(0, min(self._position + self._block_width, self.winfo_width()))
             self._fill_end = self.winfo_width()
             self._render_segments()
 

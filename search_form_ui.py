@@ -32,15 +32,12 @@ def build_ui(form):
     frame_progresso = ttk.Frame(form)
     frame_progresso.pack(fill="x", pady=(2, 5))
 
-    # form.progress_bar = ttk.Progressbar(frame_progresso, orient="horizontal", mode="indeterminate", maximum=100, value=100)
-    # form.progress_bar = ProgressBarIndeterminada(frame_progresso)
     form.progress_bar = ProgressBarIndeterminada(frame_progresso, text_alignment="center", background_color="#e5e5e5", block_color="#10ac1d")
     form.progress_bar.pack(fill="x", pady=(0, 5))
 
     frame_status_linha = ttk.Frame(frame_progresso)
     frame_status_linha.pack(fill="x", side="top")
 
-    # form.lbl_status = ttk.Label(frame_status_linha, text="Pronto | Passe o mouse sobre a linha para ver o caminho completo", foreground="#555555")
     form.lbl_status = ttk.Label(frame_status_linha, text="", foreground="#555555")
     form.lbl_status.pack(side="left", anchor="w")
 
@@ -57,9 +54,6 @@ def build_ui(form):
     frame_rodape.columnconfigure(0, weight=1)
     frame_rodape.columnconfigure(1, weight=1)
     frame_rodape.columnconfigure(2, weight=1)
-
-    # form.lbl_processados_rodape = ttk.Label(frame_rodape, text="Processados: 0", foreground="#777777")
-    # form.lbl_processados_rodape.grid(row=0, column=0, sticky="w")
 
     form.lbl_tempo = ttk.Label(frame_rodape, text="Tempo: 00:00:00", foreground="#777777")
     form.lbl_tempo.grid(row=0, column=1)

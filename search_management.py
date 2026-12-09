@@ -11,8 +11,6 @@ from pathlib import Path
 from search_file import search_content, excluded_files
 
 
-# NUM_MAX_TAREFAS = (os.cpu_count() or 1) * 2
-
 NUM_MAX_TAREFAS = (os.cpu_count() or 1) * 2
 NUM_VAGAS_RESERVADAS_THREADS = max(1, math.ceil(NUM_MAX_TAREFAS * 0.15))
 NUM_MAX_PROCESSOS = NUM_MAX_TAREFAS - NUM_VAGAS_RESERVADAS_THREADS
