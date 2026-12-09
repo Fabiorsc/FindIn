@@ -175,8 +175,9 @@ class SearchForm(ttk.Frame):
     def _inserir_resultado(self, item):
         nome_arquivo = os.path.basename(item["arquivo"])
         caminho_completo = item["arquivo"]
+        pasta = os.path.dirname(caminho_completo)
         tag = "erro" if item.get("erro") else "aviso_validacao" if item.get("aviso_validacao") else "aviso_binario" if item.get("aviso_binario") else ()
-        self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", item["linha"], item["conteudo"], caminho_completo), tags=(tag,) if tag else ())
+        self.tabela.insert("", "end", values=(f"📄 {nome_arquivo}", pasta, item["linha"], item["conteudo"], caminho_completo), tags=(tag,) if tag else ())
 
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
         self.progress_bar.stop()
@@ -214,8 +215,8 @@ class SearchForm(ttk.Frame):
             return
 
         valores = self.tabela.item(item_selecionado[0], "values")
-        if len(valores) >= 4:
-            caminho_arquivo = valores[3]
+        if len(valores) >= 5:
+            caminho_arquivo = valores[4]
 
             if os.path.exists(caminho_arquivo):
                 try:
