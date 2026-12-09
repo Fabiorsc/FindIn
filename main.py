@@ -69,7 +69,7 @@ def main():
         except Exception:
             pass
 
-    centralizar_janela(root, largura=850, altura=600)
+    centralizar_janela(root, largura=1275, altura=600)
     root.minsize(700, 450)
 
     app = SearchForm(root)
