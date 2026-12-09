@@ -1,4 +1,3 @@
-
 import re
 from pathlib import Path
 import warnings
@@ -10,8 +9,11 @@ from pypdf import PdfReader
 
 warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 excluded_files = {".exe", ".dll", ".so", ".bin", ".pyc", ".class", ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".ico", 
-                  ".mp3", ".wav", ".mp4", ".avi", ".mkv", ".mov", ".flv", ".wmv", ".zip", ".rar", ".7z", ".tar", ".gz", ".iso", ".dmg", ".pkg",
-                  ".db", }
+                  ".mp3", ".wav", ".mp4", ".avi", ".mkv", ".mov", ".flv", ".wmv", ".zip", ".rar", ".7z", ".tar", ".gz", 
+                  ".iso", ".dmg", ".pkg", ".db", ".dwg", ".tif", ".tiff", ".psd", ".ai", ".eps", ".indd", ".raw", ".heic", 
+                  ".webp", ".svg", ".mpg", ".mpeg", ".m4v", ".flac", ".aac", ".m4a", ".ogg", ".opus", ".wma", ".mkv", 
+                  ".vob", ".rm", ".swf", ".f4v", ".3gp", ".3g2", ".asf", ".divx", ".xvid", ".m2ts", ".mts", ".ts", ".mxf", 
+                  ".vob", ".ogv", ".webm", ".dbf", ".mdb", }
 AVISO_FORMATO_ANTIGO = "Formato antigo do Word/Excel. A pesquisa foi realizada diretamente no conteúdo binário do arquivo. Os dados apresentados podem estar incorretos ou incompletos."
 
 def _ler_texto_plano(caminho, cancel_event=None):

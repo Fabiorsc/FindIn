@@ -47,12 +47,6 @@ def build_ui(form):
     frame_contadores = ttk.Frame(frame_progresso)
     frame_contadores.pack(fill="x", side="top")
 
-    # form.lbl_processados = ttk.Label(frame_contadores, text="Processados: 0", foreground="#000000")
-    # form.lbl_processados.pack(side="left", anchor="w", padx=(0, 15))
-
-    # form.lbl_lidos = ttk.Label(frame_contadores, text="Lidos: 0", foreground="#000000")
-    # form.lbl_lidos.pack(side="left", anchor="w")
-
     form.lbl_cancelar = ttk.Label(frame_status_linha, text="Cancelar", foreground="#cc0000", cursor="hand2", font=("TkDefaultFont", 9, "underline"))
     form.lbl_cancelar.bind("<Button-1>", form._solicitar_cancelamento)
     form.lbl_cancelar.pack_forget()
@@ -64,8 +58,8 @@ def build_ui(form):
     frame_rodape.columnconfigure(1, weight=1)
     frame_rodape.columnconfigure(2, weight=1)
 
-    form.lbl_processados_rodape = ttk.Label(frame_rodape, text="Processados: 0", foreground="#777777")
-    form.lbl_processados_rodape.grid(row=0, column=0, sticky="w")
+    # form.lbl_processados_rodape = ttk.Label(frame_rodape, text="Processados: 0", foreground="#777777")
+    # form.lbl_processados_rodape.grid(row=0, column=0, sticky="w")
 
     form.lbl_tempo = ttk.Label(frame_rodape, text="Tempo: 00:00:00", foreground="#777777")
     form.lbl_tempo.grid(row=0, column=1)

@@ -82,7 +82,7 @@ class SearchForm(ttk.Frame):
             return
 
         tempo_decorrido = time.perf_counter() - self.inicio_busca
-        self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
+        # self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
         self.lbl_tempo.config(text=f"Tempo: {self._formatar_tempo(tempo_decorrido)}")
         self.timer_id = self.after(1000, self._atualizar_cronometro)
 
@@ -126,15 +126,10 @@ class SearchForm(ttk.Frame):
         self.progresso_lidos = 0
         self.progresso_processados = 0
 
-        # self.progress_bar.stop()
-        # self.progress_bar.configure(mode="indeterminate")
         self.progress_bar.set_text("Buscando...")
         self.progress_bar.start(10)
-        
 
         self.lbl_status.config(text="Buscando...", foreground="#000000")
-        # self.lbl_processados.config(text="Processados: 0")
-        # self.lbl_lidos.config(text="Lidos: 0")
         self.lbl_cancelar.pack(side="right", anchor="e")
 
         self.inicio_busca = time.perf_counter()
