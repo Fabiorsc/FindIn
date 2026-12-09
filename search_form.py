@@ -82,7 +82,6 @@ class SearchForm(ttk.Frame):
             return
 
         tempo_decorrido = time.perf_counter() - self.inicio_busca
-        # self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
         self.lbl_tempo.config(text=f"Tempo: {self._formatar_tempo(tempo_decorrido)}")
         self.timer_id = self.after(1000, self._atualizar_cronometro)
 
@@ -93,7 +92,6 @@ class SearchForm(ttk.Frame):
 
         if self.inicio_busca is not None:
             tempo_decorrido = time.perf_counter() - self.inicio_busca
-#            self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
             self.lbl_tempo.config(text=f"Tempo: {self._formatar_tempo(tempo_decorrido)}")
             self.inicio_busca = None
 
@@ -133,7 +131,6 @@ class SearchForm(ttk.Frame):
         self.lbl_cancelar.pack(side="right", anchor="e")
 
         self.inicio_busca = time.perf_counter()
-        # self.lbl_processados_rodape.config(text="Processados: 0")
         self.lbl_tempo.config(text="Tempo: 00:00:00")
         self._atualizar_cronometro()
 
@@ -148,7 +145,7 @@ class SearchForm(ttk.Frame):
             self.progresso_lidos = valor
         elif tipo == "processados":
             self.progresso_processados = valor
-        self.progress_bar.set_text(f"Processados: {self.progresso_processados} | Lidos: {self.progresso_lidos}")
+        self.progress_bar.set_text(f"Processados: " + f"{self.progresso_processados:,}".replace(",",".") + f" | Lidos: " + f"{self.progresso_lidos}".replace(",","."))
 
 
     def _executar_busca(self, local, termo, cancel_event):
@@ -192,7 +189,7 @@ class SearchForm(ttk.Frame):
 
             total_ocorrencias = sum(1 for item in resultados if not item.get("erro") and not item.get("aviso_validacao"))
             if total_ocorrencias > 0:
-                self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", foreground="#000000")
+                self.lbl_status.config(text=f"{total_ocorrencias:,}".replace(",",".") + " ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", foreground="#000000")
             else:
                 self.lbl_status.config(text="0 ocorrência(s) encontrada(s).", foreground="#000000")
             return
@@ -205,7 +202,7 @@ class SearchForm(ttk.Frame):
         if total_ocorrencias == 0:
             self.lbl_status.config(text="Nenhuma ocorrência encontrada. Busca concluída! ", foreground="#cc0000")
         else:
-            self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#000000")
+            self.lbl_status.config(text=f"{total_ocorrencias:,}".replace(",",".") + " ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#000000")
             # self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#008800")
 
 
@@ -282,7 +279,7 @@ class SearchForm(ttk.Frame):
 
         for tipo, valor in atualizacoes.items():
             if tipo == "ocorrencias":
-                self.lbl_status.config(text=f"{valor} ocorrência(s) encontrada(s).", foreground="#000000")
+                self.lbl_status.config(text=f"{valor:,}".replace(",",".") + " ocorrência(s) encontrada(s).", foreground="#000000")
             else:
                 self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
 
