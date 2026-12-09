@@ -190,9 +190,9 @@ class SearchForm(ttk.Frame):
             self.lbl_cancelar.pack_forget()
             self._definir_estado_interface(bloqueado=False)
 
-            total_parcial = len(resultados)
-            if total_parcial > 0:
-                self.lbl_status.config(text=f"{total_parcial} ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", foreground="#000000")
+            total_ocorrencias = sum(1 for item in resultados if not item.get("erro") and not item.get("aviso_validacao"))
+            if total_ocorrencias > 0:
+                self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s) até a interrupção. Double-click para abrir.", foreground="#000000")
             else:
                 self.lbl_status.config(text="0 ocorrência(s) encontrada(s).", foreground="#000000")
             return
@@ -200,13 +200,14 @@ class SearchForm(ttk.Frame):
         self.lbl_cancelar.pack_forget()
         self._definir_estado_interface(bloqueado=False)
 
-        if not resultados:
-            self.lbl_status.config(text="Busca concluída. Nenhum resultado encontrado.", foreground="#cc0000")
-        else:
-            for item in resultados:
-                self._inserir_resultado(item)
+        total_ocorrencias = sum(1 for item in resultados if not item.get("erro") and not item.get("aviso_validacao"))
+        for item in resultados:
+            self._inserir_resultado(item)
 
-            self.lbl_status.config(text=f"Busca concluída! {len(resultados)} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
+        if total_ocorrencias == 0:
+            self.lbl_status.config(text="Busca concluída. Nenhuma ocorrência encontrada.", foreground="#cc0000")
+        else:
+            self.lbl_status.config(text=f"Busca concluída! {total_ocorrencias} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
 
 
     def _abrir_arquivo_selecionado(self, event):
