@@ -34,6 +34,7 @@ class SearchForm(ttk.Frame):
         self._progresso_pendente = {}
         self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
         self._resultados_pendentes = []
+        # self.num_ocorrencias = 0
 
     def _selecionar_local(self):
         menu = tk.Menu(self, tearoff=0)
@@ -143,23 +144,17 @@ class SearchForm(ttk.Frame):
 
         threading.Thread(target=self._executar_busca, args=(local, termo, cancel_event), daemon=True).start()
 
+    # def _atualizar_progresso_gui(self, tipo, valor, cancel_event):
     def _atualizar_progresso_gui(self, tipo, valor, cancel_event):
         if cancel_event.is_set():
             return
-
-        # if tipo == "lidos":
-        #     self.progresso_lidos = valor
-        #     self.lbl_lidos.config(text=f"Lidos: {valor}")
-        # elif tipo == "processados":
-        #     self.progresso_processados = valor
-        #     self.lbl_processados.config(text=f"Processados: {valor}")
-        #     self.lbl_processados_rodape.config(text=f"Processados: {valor}")
 
         if tipo == "lidos":
             self.progresso_lidos = valor
         elif tipo == "processados":
             self.progresso_processados = valor
         self.progress_bar.set_text(f"Processados: {self.progresso_processados} | Lidos: {self.progresso_lidos}")
+
 
     def _executar_busca(self, local, termo, cancel_event):
         def callback(tipo, valor):
@@ -212,9 +207,10 @@ class SearchForm(ttk.Frame):
         total_ocorrencias = sum(1 for item in resultados if not item.get("erro") and not item.get("aviso_validacao"))
 
         if total_ocorrencias == 0:
-            self.lbl_status.config(text="Busca concluída. Nenhuma ocorrência encontrada.", foreground="#cc0000")
+            self.lbl_status.config(text="Nenhuma ocorrência encontrada. Busca concluída! ", foreground="#cc0000")
         else:
-            self.lbl_status.config(text=f"Busca concluída! {total_ocorrencias} ocorrência(s) encontrada(s). Double-click para abrir.", foreground="#008800")
+            self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#000000")
+            # self.lbl_status.config(text=f"{total_ocorrencias} ocorrência(s) encontrada(s). Busca concluída!  Double-click para abrir.", foreground="#008800")
 
 
     def _abrir_arquivo_selecionado(self, event):
@@ -248,8 +244,17 @@ class SearchForm(ttk.Frame):
 
         finalizacao = atualizacoes.pop("finalizacao", None)
 
+
+        if finalizacao is not None:
+            resultados, erros, foi_cancelado, cancel_event, erro_gerenciamento = finalizacao
+            print(f"ocorrencias: {len(resultados)}")
+
+
         for tipo, valor in atualizacoes.items():
-            self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
+            if tipo == "ocorrencias":
+                self.lbl_status.config(text=f"{valor} ocorrência(s) encontrada(s).", foreground="#000000")
+            else:
+                self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
 
         for item in resultados_pendentes:
             self._inserir_resultado(item)

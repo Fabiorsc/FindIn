@@ -145,6 +145,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     erros = []
     proximo_id = 0
     processados = 0
+    total_ocorrencias = 0
     fim_lista = False
     cancelamento_inicio = None
 
@@ -182,7 +183,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             resultados.append(item_erro)
 
     def registrar_retorno(retorno):
-        nonlocal processados
+        nonlocal processados, total_ocorrencias
 
         inicio_novos_resultados = len(resultados)
         arquivo = retorno["arquivo"]
@@ -199,8 +200,14 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
         if retorno["resultados"]:
             resultados.extend(retorno["resultados"])
 
-        if callback_progresso and len(resultados) > inicio_novos_resultados:
-            callback_progresso("resultados", resultados[inicio_novos_resultados:])
+        novos_resultados = resultados[inicio_novos_resultados:]
+        total_ocorrencias += sum(1 for item in novos_resultados if not item.get("erro") and not item.get("aviso_validacao"))
+
+        if callback_progresso and novos_resultados:
+            callback_progresso("resultados", novos_resultados)
+
+        if callback_progresso:
+            callback_progresso("ocorrencias", total_ocorrencias)
 
         processados += 1
 
@@ -270,8 +277,10 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
                     if re.search(re.escape(termo_busca), arquivo.name, re.IGNORECASE):
                         novo_resultado = {"arquivo": str(arquivo.resolve()), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"}
                         resultados.append(novo_resultado)
+                        total_ocorrencias += 1
                         if callback_progresso:
                             callback_progresso("resultados", [novo_resultado])
+                            callback_progresso("ocorrencias", total_ocorrencias)
                     processados += 1
                     if callback_progresso:
                         callback_progresso("processados", processados)
