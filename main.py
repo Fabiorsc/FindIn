@@ -34,7 +34,7 @@ def obter_caminho_recurso(nome_arquivo):
     return Path(__file__).resolve().parent / nome_arquivo
 
 
-def centralizar_janela(root, largura=850, altura=600):
+def centralizar_janela(root, largura=1275, altura=600):
     root.update_idletasks()
     largura_tela = root.winfo_screenwidth()
     altura_tela = root.winfo_screenheight()
