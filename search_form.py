@@ -119,6 +119,7 @@ class SearchForm(ttk.Frame):
 
         with self._progresso_lock:
             self._progresso_pendente.clear()
+            self._resultados_pendentes = []
 
         self.progresso_lidos = 0
         self.progresso_processados = 0
@@ -154,7 +155,10 @@ class SearchForm(ttk.Frame):
     def _executar_busca(self, local, termo, cancel_event):
         def callback(tipo, valor):
             with self._progresso_lock:
-                self._progresso_pendente[tipo] = valor
+                if tipo == "resultados":
+                    self._resultados_pendentes.extend(valor)
+                else:
+                    self._progresso_pendente[tipo] = valor
 
         erro_gerenciamento = None
         try:
@@ -183,10 +187,6 @@ class SearchForm(ttk.Frame):
         if foi_cancelado or cancel_event.is_set():
             messagebox.showinfo("FindIn", "Busca cancelada pelo usuário!")
 
-            if resultados:
-                for item in resultados:
-                    self._inserir_resultado(item)
-
             self.lbl_cancelar.pack_forget()
             self._definir_estado_interface(bloqueado=False)
 
@@ -201,8 +201,6 @@ class SearchForm(ttk.Frame):
         self._definir_estado_interface(bloqueado=False)
 
         total_ocorrencias = sum(1 for item in resultados if not item.get("erro") and not item.get("aviso_validacao"))
-        for item in resultados:
-            self._inserir_resultado(item)
 
         if total_ocorrencias == 0:
             self.lbl_status.config(text="Busca concluída. Nenhuma ocorrência encontrada.", foreground="#cc0000")
@@ -236,11 +234,16 @@ class SearchForm(ttk.Frame):
         with self._progresso_lock:
             atualizacoes = self._progresso_pendente.copy()
             self._progresso_pendente.clear()
+            resultados_pendentes = self._resultados_pendentes
+            self._resultados_pendentes = []
 
         finalizacao = atualizacoes.pop("finalizacao", None)
 
         for tipo, valor in atualizacoes.items():
             self._atualizar_progresso_gui(tipo, valor, self.cancel_event)
+
+        for item in resultados_pendentes:
+            self._inserir_resultado(item)
 
         if finalizacao is not None:
             resultados, erros, foi_cancelado, cancel_event, erro_gerenciamento = finalizacao
