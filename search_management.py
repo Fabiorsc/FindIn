@@ -70,9 +70,6 @@ def _executar_tarefa(id_tarefa, arquivo, termo_busca, cancel_event, fila_retorno
     except BaseException as erro:
         retorno = {"arquivo": caminho_original, "resultados": [], "erro": f"{type(erro).__name__}: {erro}", "tipo_erro": "execucao", "avisos_validacao": []}
 
-    if cancel_event.is_set():
-        return
-
     try:
         fila_retorno.put({"id": id_tarefa, "retorno": retorno})
     except Exception:
