@@ -53,17 +53,18 @@ def _ler_xlsx(caminho, cancel_event=None):
 
 
 def _ler_pdf(caminho, cancel_event=None):
-    reader = PdfReader(caminho)
-    for num_pagina, pagina in enumerate(reader.pages, start=1):
-        if cancel_event and cancel_event.is_set():
-            break
-        texto = pagina.extract_text()
-        if texto:
-            for linha in texto.split("\n"):
-                if cancel_event and cancel_event.is_set():
-                    break
-                if linha.strip():
-                    yield num_pagina, f"[Pág. {num_pagina}] {linha.strip()}"
+    with open(caminho, "rb") as arquivo:
+        reader = PdfReader(arquivo)
+        for num_pagina, pagina in enumerate(reader.pages, start=1):
+            if cancel_event and cancel_event.is_set():
+                break
+            texto = pagina.extract_text()
+            if texto:
+                for linha in texto.split("\n"):
+                    if cancel_event and cancel_event.is_set():
+                        break
+                    if linha.strip():
+                        yield num_pagina, f"[Pág. {num_pagina}] {linha.strip()}"
 
 def _ler_doc(caminho, cancel_event=None):
     yield from _ler_texto_plano(caminho, cancel_event)
