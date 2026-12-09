@@ -96,3 +96,4 @@ def build_ui(form):
     frame_tabela.columnconfigure(0, weight=1)
 
     form.tabela.bind("<Double-1>", form._abrir_arquivo_selecionado)
+    form.tabela.bind("<Button-3>", form._exibir_menu_contexto)
