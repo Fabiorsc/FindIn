@@ -1,7 +1,7 @@
 
 import tkinter as tk
 from tkinter import ttk
-
+from tk_progressbar import ProgressBarIndeterminada
 
 import search_management
 from treeview_widget import Treeview
@@ -32,7 +32,8 @@ def build_ui(form):
     frame_progresso = ttk.Frame(form)
     frame_progresso.pack(fill="x", pady=(2, 5))
 
-    form.progress_bar = ttk.Progressbar(frame_progresso, orient="horizontal", mode="determinate", maximum=100, value=0)
+    # form.progress_bar = ttk.Progressbar(frame_progresso, orient="horizontal", mode="indeterminate", maximum=100, value=100)
+    form.progress_bar = ProgressBarIndeterminada(frame_progresso)
     form.progress_bar.pack(fill="x", pady=(0, 5))
 
     frame_status_linha = ttk.Frame(frame_progresso)

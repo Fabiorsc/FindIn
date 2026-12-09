@@ -123,8 +123,8 @@ class SearchForm(ttk.Frame):
         self.progresso_lidos = 0
         self.progresso_processados = 0
 
-        self.progress_bar.stop()
-        self.progress_bar.configure(mode="indeterminate")
+        # self.progress_bar.stop()
+        # self.progress_bar.configure(mode="indeterminate")
         self.progress_bar.start(10)
 
         self.lbl_status.config(text="Iniciando busca...", foreground="#000000")
@@ -177,7 +177,7 @@ class SearchForm(ttk.Frame):
 
     def _exibir_resultados(self, resultados, foi_cancelado, cancel_event):
         self.progress_bar.stop()
-        self.progress_bar.configure(mode="determinate", value=0)
+        # self.progress_bar.configure(mode="determinate", value=0)
         self._finalizar_cronometro()
 
         if foi_cancelado or cancel_event.is_set():
