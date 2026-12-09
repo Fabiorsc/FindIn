@@ -33,6 +33,7 @@ class SearchForm(ttk.Frame):
         self._progresso_lock = threading.Lock()
         self._progresso_pendente = {}
         self._atualizacao_after_id = self.after(20, self._monitorar_atualizacoes)
+        self._resultados_pendentes = []
 
     def _selecionar_local(self):
         menu = tk.Menu(self, tearoff=0)
@@ -91,7 +92,7 @@ class SearchForm(ttk.Frame):
 
         if self.inicio_busca is not None:
             tempo_decorrido = time.perf_counter() - self.inicio_busca
-            self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
+#            self.lbl_processados_rodape.config(text=f"Processados: {self.progresso_processados}")
             self.lbl_tempo.config(text=f"Tempo: {self._formatar_tempo(tempo_decorrido)}")
             self.inicio_busca = None
 
@@ -126,15 +127,17 @@ class SearchForm(ttk.Frame):
 
         # self.progress_bar.stop()
         # self.progress_bar.configure(mode="indeterminate")
+        self.progress_bar.set_text("Buscando...")
         self.progress_bar.start(10)
+        
 
-        self.lbl_status.config(text="Iniciando busca...", foreground="#000000")
-        self.lbl_processados.config(text="Processados: 0")
-        self.lbl_lidos.config(text="Lidos: 0")
+        self.lbl_status.config(text="Buscando...", foreground="#000000")
+        # self.lbl_processados.config(text="Processados: 0")
+        # self.lbl_lidos.config(text="Lidos: 0")
         self.lbl_cancelar.pack(side="right", anchor="e")
 
         self.inicio_busca = time.perf_counter()
-        self.lbl_processados_rodape.config(text="Processados: 0")
+        # self.lbl_processados_rodape.config(text="Processados: 0")
         self.lbl_tempo.config(text="Tempo: 00:00:00")
         self._atualizar_cronometro()
 
@@ -144,13 +147,19 @@ class SearchForm(ttk.Frame):
         if cancel_event.is_set():
             return
 
+        # if tipo == "lidos":
+        #     self.progresso_lidos = valor
+        #     self.lbl_lidos.config(text=f"Lidos: {valor}")
+        # elif tipo == "processados":
+        #     self.progresso_processados = valor
+        #     self.lbl_processados.config(text=f"Processados: {valor}")
+        #     self.lbl_processados_rodape.config(text=f"Processados: {valor}")
+
         if tipo == "lidos":
             self.progresso_lidos = valor
-            self.lbl_lidos.config(text=f"Lidos: {valor}")
         elif tipo == "processados":
             self.progresso_processados = valor
-            self.lbl_processados.config(text=f"Processados: {valor}")
-            self.lbl_processados_rodape.config(text=f"Processados: {valor}")
+        self.progress_bar.set_text(f"Processados: {self.progresso_processados} | Lidos: {self.progresso_lidos}")
 
     def _executar_busca(self, local, termo, cancel_event):
         def callback(tipo, valor):
