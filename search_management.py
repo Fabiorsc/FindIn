@@ -179,6 +179,7 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
     def registrar_retorno(retorno):
         nonlocal processados
 
+        inicio_novos_resultados = len(resultados)
         arquivo = retorno["arquivo"]
 
         if retorno.get("erro"):
@@ -192,6 +193,9 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
         if retorno["resultados"]:
             resultados.extend(retorno["resultados"])
+
+        if callback_progresso and len(resultados) > inicio_novos_resultados:
+            callback_progresso("resultados", resultados[inicio_novos_resultados:])
 
         processados += 1
 
@@ -259,7 +263,10 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
 
                 if arquivo.suffix.lower() in excluded_files:
                     if re.search(re.escape(termo_busca), arquivo.name, re.IGNORECASE):
-                        resultados.append({"arquivo": str(arquivo.resolve()), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"})
+                        novo_resultado = {"arquivo": str(arquivo.resolve()), "linha": "Nome", "conteudo": "Correspondência encontrada no nome do arquivo"}
+                        resultados.append(novo_resultado)
+                        if callback_progresso:
+                            callback_progresso("resultados", [novo_resultado])
                     processados += 1
                     if callback_progresso:
                         callback_progresso("processados", processados)
@@ -387,10 +394,14 @@ def gerenciar_busca(caminho_alvo, termo_busca, extensao="*", callback_progresso=
             except Exception as erro:
                 erros.append({"arquivo": str(caminho), "erro": f"Falha ao encerrar o gerenciador da fila: {type(erro).__name__}: {erro}"})
 
+    inicio_resultados_finais = len(resultados)
     resultados.extend(resultados_erros_pendentes)
 
     for erro in erros:
         if erro.get("tipo_erro") == "enumeracao":
             resultados.append({"arquivo": erro["arquivo"], "linha": "Erro na enumeração", "conteudo": f"Falha ao enumerar diretório: {erro['erro']}", "erro": True})
+
+    if callback_progresso and len(resultados) > inicio_resultados_finais:
+        callback_progresso("resultados", resultados[inicio_resultados_finais:])
 
     return resultados, erros, evento_cancelamento.is_set()
