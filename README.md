@@ -1,6 +1,6 @@
 # FindIn — Busca de Conteúdo
 
-![Python Version](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python Version](https://img.shields.io/badge/python-3.14.4-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Brand](https://img.shields.io/badge/developed%20by-Devbrax-orange)
 
@@ -45,7 +45,7 @@ Os filtros da interface contemplam os seguintes formatos:
 
 O aplicativo também possui um filtro para todos os arquivos. Nesse modo, arquivos de formatos não reconhecidos como texto ou documentos suportados podem ser encontrados pelo nome, mas não necessariamente terão seu conteúdo interpretado corretamente.
 
-Arquivos temporários do Microsoft Office iniciados por \`~$\` são ignorados.
+Arquivos temporários do Microsoft Office iniciados por `~$` são ignorados.
 
 ### Leitura do conteúdo
 
@@ -99,7 +99,7 @@ Os formatos antigos **DOC e XLS** não fazem parte dos filtros de formatos ofici
 ### Pré-requisitos
 
 - Windows.
-- Python 3.9 ou superior.
+- Python 3.14.4 (versão utilizada no desenvolvimento e na geração da última distribuição).
 - Git, para clonar o repositório.
 
 ### Instalação
@@ -120,7 +120,7 @@ cd FindIn
 
 ~~~bash
 python -m venv .venv
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 ~~~
 
 4. Instale as dependências:
@@ -139,7 +139,7 @@ python main.py
 
 ## Gerar o executável
 
-O repositório contém o arquivo de configuração \`FindIn.spec\` para geração da versão onefile com PyInstaller.
+O repositório contém o arquivo de configuração `FindIn.spec` para geração da versão onefile com PyInstaller.
 
 Com o ambiente virtual ativado e as dependências instaladas, execute:
 
@@ -147,7 +147,7 @@ Com o ambiente virtual ativado e as dependências instaladas, execute:
 python -m PyInstaller --clean --noconfirm FindIn.spec
 ~~~
 
-O executável será gerado na pasta \`dist\`.
+O executável será gerado na pasta `dist`.
 
 A versão onedir é uma modalidade adicional de distribuição disponibilizada nas Releases do projeto.
 
