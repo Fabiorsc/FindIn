@@ -30,11 +30,11 @@ jobs:
 
       - name: Build onefile
         run: |
-          python -m PyInstaller --clean --noconfirm --onefile --windowed --name FindIn --icon=app.ico --add-data "app.ico;." --distpath dist\onefile --workpath build\work-onefile --specpath build\spec-onefile main.py
+          python -m PyInstaller --clean --noconfirm --onefile --windowed --name FindIn --icon="$env:GITHUB_WORKSPACE\app.ico" --add-data "$env:GITHUB_WORKSPACE\app.ico;." --distpath dist\onefile --workpath build\work-onefile --specpath build\spec-onefile main.py
 
       - name: Build onedir
         run: |
-          python -m PyInstaller --clean --noconfirm --onedir --windowed --name FindIn --icon=app.ico --add-data "app.ico;." --distpath dist\onedir --workpath build\work-onedir --specpath build\spec-onedir main.py
+          python -m PyInstaller --clean --noconfirm --onedir --windowed --name FindIn --icon="$env:GITHUB_WORKSPACE\app.ico" --add-data "$env:GITHUB_WORKSPACE\app.ico;." --distpath dist\onedir --workpath build\work-onedir --specpath build\spec-onedir main.py
 
       - name: Package onedir
         run: |
