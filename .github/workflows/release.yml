@@ -1,0 +1,48 @@
+
+name: Build and Publish FindIn
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.4'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build onefile
+        run: |
+          python -m PyInstaller --clean --noconfirm --onefile --windowed --name FindIn --icon=app.ico --add-data "app.ico;." --distpath dist\onefile --workpath build\work-onefile --specpath build\spec-onefile main.py
+
+      - name: Build onedir
+        run: |
+          python -m PyInstaller --clean --noconfirm --onedir --windowed --name FindIn --icon=app.ico --add-data "app.ico;." --distpath dist\onedir --workpath build\work-onedir --specpath build\spec-onedir main.py
+
+      - name: Package onedir
+        run: |
+          Compress-Archive -Path "dist\onedir\FindIn" -DestinationPath "dist\onedir\FindIn-onedir.zip"
+
+      - name: Upload files to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/onefile/FindIn.exe
+            dist/onedir/FindIn-onedir.zip
