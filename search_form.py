@@ -143,7 +143,7 @@ class SearchForm(ttk.Frame):
             self.progresso_lidos = valor
         elif tipo == "processados":
             self.progresso_processados = valor
-        self.progress_bar.set_text(f"Processados: " + f"{self.progresso_processados:,}".replace(",",".") + f" | Lidos: " + f"{self.progresso_lidos}".replace(",","."))
+        self.progress_bar.set_text(f"Processados: " + f"{self.progresso_processados:,}".replace(",",".") + f" | Lidos: " + f"{self.progresso_lidos:,}".replace(",","."))
 
 
     def _executar_busca(self, local, termo, cancel_event):

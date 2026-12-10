@@ -74,10 +74,10 @@ def build_ui(form):
     form.tabela.heading("conteudo", text="Trecho Encontrado")
     form.tabela.heading("caminho_full", text="")
 
-    form.tabela.column("arquivo", width=180, minwidth=120, anchor="w")
-    form.tabela.column("pasta", width=300, minwidth=180, anchor="w")
-    form.tabela.column("linha", width=70, minwidth=50, anchor="center")
-    form.tabela.column("conteudo", width=550, minwidth=200, anchor="w")
+    form.tabela.column("arquivo", width=180, minwidth=120, anchor="w", stretch=False)
+    form.tabela.column("pasta", width=300, minwidth=180, anchor="w", stretch=False)
+    form.tabela.column("linha", width=70, minwidth=50, anchor="center", stretch=False)
+    form.tabela.column("conteudo", width=550, minwidth=200, anchor="w", stretch=False)
     form.tabela.column("caminho_full", width=0, stretch=False)
 
     scrollbar_y = ttk.Scrollbar(frame_tabela, orient="vertical", command=form.tabela.yview)

@@ -1,3 +1,4 @@
+import multiprocessing
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -12,7 +13,7 @@ from tkinter import messagebox
 def exibir_sobre():
   messagebox.showinfo(
       "Sobre o FindIn",
-      "FindIn — Busca Profunda de Conteúdo\n\n"
+      "FindIn — Busca de Conteúdo\n\n"
       "Desenvolvido por: Devbrax\n"
       "Licença: MIT License\n\n"
       "Contato / Sugestões / Propostas:\n"
@@ -54,7 +55,7 @@ def main():
     # Associa a barra de menu à janela principal
     root.config(menu=menubar)
 
-    root.title("FindIn — Busca Profunda de Conteúdo")
+    root.title("FindIn — Busca de Conteúdo")
 
     # Localiza o app.ico dentro do pacote e aplica na janela
     icon_path = obter_caminho_recurso("app.ico")
@@ -72,4 +73,5 @@ def main():
 
 
 if __name__ == "__main__":
+    multiprocessing.freeze_support()
     main()
