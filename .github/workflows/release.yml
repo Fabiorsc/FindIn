@@ -1,9 +1,10 @@
 
-name: Build and Publish FindIn
+name: Build and Release
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - "v*"
 
 permissions:
   contents: write
@@ -13,36 +14,91 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout do repositório
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.release.tag_name }}
 
-      - name: Set up Python
+      - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.14.4'
+          python-version: "3.14.4"
 
-      - name: Install dependencies
+      - name: Instalar dependências
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Build onefile
+      - name: Preparar diretórios
+        shell: pwsh
         run: |
-          python -m PyInstaller --clean --noconfirm --onefile --windowed --name FindIn --icon="$env:GITHUB_WORKSPACE\app.ico" --add-data "$env:GITHUB_WORKSPACE\app.ico;." --distpath dist\onefile --workpath build\work-onefile --specpath build\spec-onefile main.py
+          New-Item -ItemType Directory -Force -Path build/spec-onedir, build/spec-onefile | Out-Null
 
-      - name: Build onedir
+      - name: Gerar metadados de versão
+        shell: pwsh
         run: |
-          python -m PyInstaller --clean --noconfirm --onedir --windowed --name FindIn --icon="$env:GITHUB_WORKSPACE\app.ico" --add-data "$env:GITHUB_WORKSPACE\app.ico;." --distpath dist\onedir --workpath build\work-onedir --specpath build\spec-onedir main.py
+          $versao = $env:GITHUB_REF_NAME -replace '^v', ''
+          $partes = @($versao.Split('.'))
 
-      - name: Package onedir
+          if ($partes.Count -gt 4) { throw "Versão inválida: $versao" }
+
+          $numeros = @($partes | ForEach-Object { if ($_ -notmatch '^\d+$') { throw "Versão inválida: $versao" }; [int]$_ })
+          while ($numeros.Count -lt 4) { $numeros += 0 }
+
+          $versao_tupla = "(" + ($numeros -join ", ") + ")"
+          $versao_completa = $numeros -join "."
+
+          $conteudo = @"
+          VSVersionInfo(
+           ffi=FixedFileInfo(filevers=$versao_tupla, prodvers=$versao_tupla, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0,0)),
+           kids=[
+            StringFileInfo([StringTable('040904B0', [
+             StringStruct('CompanyName', 'Devbrax Software'),
+             StringStruct('FileDescription', 'FindIn - Busca de Conteúdo'),
+             StringStruct('FileVersion', '$versao_completa'),
+             StringStruct('InternalName', 'FindIn'),
+             StringStruct('LegalCopyright', 'Copyright (c) Devbrax Software'),
+             StringStruct('OriginalFilename', 'FindIn.exe'),
+             StringStruct('ProductName', 'FindIn'),
+             StringStruct('ProductVersion', '$versao_completa')
+            ])]),
+            VarFileInfo([VarStruct('Translation', [1033, 1200])])
+           ]
+          )
+          "@
+
+          Set-Content -Path build/version_info.txt -Value $conteudo -Encoding utf8
+
+      - name: Compilar versão Onedir
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed --onedir
+          --name FindIn
+          --icon="${{ github.workspace }}/app.ico"
+          --version-file "${{ github.workspace }}/build/version_info.txt"
+          --add-data "${{ github.workspace }}/app.ico;."
+          --distpath dist/onedir
+          --workpath build/onedir
+          --specpath build/spec-onedir
+          main.py
+
+      - name: Compactar versão Onedir
+        shell: pwsh
         run: |
-          Compress-Archive -Path "dist\onedir\FindIn" -DestinationPath "dist\onedir\FindIn-onedir.zip"
+          Compress-Archive -Path dist/onedir/FindIn -DestinationPath dist/onedir/FindIn-onedir.zip -Force
 
-      - name: Upload files to Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/onefile/FindIn.exe
-            dist/onedir/FindIn-onedir.zip
+      - name: Compilar versão Onefile
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed --onefile
+          --name FindIn
+          --icon="${{ github.workspace }}/app.ico"
+          --version-file "${{ github.workspace }}/build/version_info.txt"
+          --add-data "${{ github.workspace }}/app.ico;."
+          --distpath dist/onefile
+          --workpath build/onefile
+          --specpath build/spec-onefile
+          main.py
+
+      - name: Publicar GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" dist/onefile/FindIn.exe dist/onedir/FindIn-onedir.zip --verify-tag --title "$env:GITHUB_REF_NAME" --generate-notes
