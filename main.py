@@ -8,18 +8,18 @@ import tkinter as tk
 from pathlib import Path
 from search_form import SearchForm
 from tkinter import messagebox
+from form_sobre import abrir_sobre
 
-
-def exibir_sobre():
-  messagebox.showinfo(
-      "Sobre o FindIn",
-      "FindIn — Busca de Conteúdo\n\n"
-      "Desenvolvido por: Devbrax\n"
-      "Licença: MIT License\n\n"
-      "Contato / Sugestões / Propostas:\n"
-      "• E-mail: devbrax.software@gmail.com\n"
-      "• GitHub: https://github.com/Fabiorsc",
-  )
+# def exibir_sobre():
+#   messagebox.showinfo(
+#       "Sobre o FindIn",
+#       "FindIn — Busca de Conteúdo\n\n"
+#       "Desenvolvido por: Devbrax\n"
+#       "Licença: MIT License\n\n"
+#       "Contato / Sugestões / Propostas:\n"
+#       "• E-mail: devbrax.software@gmail.com\n"
+#       "• GitHub: https://github.com/Fabiorsc",
+#   )
 
 def obter_caminho_recurso(nome_arquivo):
     """Retorna o caminho do arquivo tanto no Python normal quanto dentro do .exe do PyInstaller."""
@@ -47,7 +47,8 @@ def main():
 
     # Cria o menu "Ajuda"
     menu_ajuda = tk.Menu(menubar, tearoff=0)
-    menu_ajuda.add_command(label="Sobre / Contato", command=exibir_sobre)
+    # menu_ajuda.add_command(label="Sobre / Contato", command=exibir_sobre)
+    menu_ajuda.add_command(label="Sobre / Contato", command=lambda: abrir_sobre(root, "FindIn", "Busca de Conteúdo", str(obter_caminho_recurso("app.ico"))))
 
     # Adiciona o menu "Ajuda" na barra principal
     menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
