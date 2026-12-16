@@ -48,7 +48,7 @@ def main():
     # Cria o menu "Ajuda"
     menu_ajuda = tk.Menu(menubar, tearoff=0)
     # menu_ajuda.add_command(label="Sobre / Contato", command=exibir_sobre)
-    menu_ajuda.add_command(label="Sobre / Contato", command=lambda: abrir_sobre(root, "FindIn", "Busca de Conteúdo", str(obter_caminho_recurso("app.ico"))))
+    menu_ajuda.add_command(label="Sobre", command=lambda: abrir_sobre(root, "FindIn", "Busca de Conteúdo", str(obter_caminho_recurso("app.ico"))))
 
     # Adiciona o menu "Ajuda" na barra principal
     menubar.add_cascade(label="Ajuda", menu=menu_ajuda)
